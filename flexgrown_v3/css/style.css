@@ -907,3 +907,254 @@ body {
   95% { transform: rotate(-48.04deg); }
   100% { transform: rotate(-2.19deg); }
 }
+
+/* ---------------------------------------------------------------------
+   5) PUSH-UP (HÍT ĐẤT) – chu kỳ 4000ms, 4 nhịp × 1000ms
+      0–25%   P1  Vào form plank cao, siết bụng & mông
+      25–50%  P2  Gập khuỷu tay (~45°), hạ ngực kiểm soát
+      50–75%  P3  Giữ đáy 1 nhịp, lưng thẳng không võng hông
+      75–100% P4  Thở ra, đẩy mạnh về vị trí ban đầu
+   --------------------------------------------------------------------- */
+.baki-motion-pushup .baki-part { animation-timing-function: ease-in-out; }
+.baki-motion-pushup .psh-body  { animation-name: bkPshBody; }
+.baki-motion-pushup .psh-upper { animation-name: bkPshUpper; }
+.baki-motion-pushup .psh-fore  { animation-name: bkPshFore; }
+
+.pv-psh-toe      { transform-origin: 36px 182px; }
+.pv-psh-shoulder { transform-origin: 158px 127px; }
+.pv-psh-elbow    { transform-origin: 154px 155px; }
+
+@keyframes bkPshBody {
+  0%, 22%, 100% { transform: rotate(0deg); }
+  48%, 74%      { transform: rotate(15deg); }
+}
+@keyframes bkPshUpper {
+  0%, 22%, 100% { transform: rotate(0deg); }
+  48%, 74%      { transform: rotate(52deg); }
+}
+@keyframes bkPshFore {
+  0%, 22%, 100% { transform: rotate(0deg); }
+  48%, 74%      { transform: rotate(-115deg); }
+}
+
+/* ---------------------------------------------------------------------
+   6) CAT-COW POSE (CON MÈO – CON BÒ) – chu kỳ 4800ms, 4 nhịp × 1200ms
+      0–25%   P1  Tư thế Cái bàn chuẩn bị (lưng trung tính)
+      25–50%  P2  Con bò (Cow) – Hạ bụng, võng lưng nhẹ, ngẩng đầu
+      50–75%  P3  Chuyển nhịp & siết bụng – Đẩy lòng bàn tay xuống thảm
+      75–100% P4  Con mèo (Cat) – Cuộn tròn cột sống lên trần, cúi đầu
+   --------------------------------------------------------------------- */
+.baki-motion-catcow .baki-part { animation-timing-function: ease-in-out; }
+.baki-motion-catcow .cc-pelvis { animation-name: bkCcPelvis; }
+.baki-motion-catcow .cc-lumbar { animation-name: bkCcLumbar; }
+.baki-motion-catcow .cc-chest  { animation-name: bkCcChest; }
+.baki-motion-catcow .cc-head   { animation-name: bkCcHead; }
+
+.pv-cc-hip      { transform-origin: 64px 124px; }
+.pv-cc-lumbar   { transform-origin: 110px 124px; }
+.pv-cc-shoulder { transform-origin: 156px 124px; }
+.pv-cc-neck     { transform-origin: 164px 120px; }
+
+@keyframes bkCcPelvis {
+  0%, 18%, 100% { transform: rotate(0deg); }
+  38%, 48%      { transform: rotate(-12deg); }
+  62%           { transform: rotate(2deg); }
+  82%, 92%      { transform: rotate(14deg); }
+}
+@keyframes bkCcLumbar {
+  0%, 18%, 100% { transform: translateY(0px) scaleY(1); }
+  38%, 48%      { transform: translateY(12px) scaleY(1.04); }
+  62%           { transform: translateY(-3px) scaleY(1); }
+  82%, 92%      { transform: translateY(-16px) scaleY(1.06); }
+}
+@keyframes bkCcChest {
+  0%, 18%, 100% { transform: translateY(0px) rotate(0deg); }
+  38%, 48%      { transform: translateY(4px) rotate(10deg); }
+  62%           { transform: translateY(-2px) rotate(-3deg); }
+  82%, 92%      { transform: translateY(-6px) rotate(-12deg); }
+}
+@keyframes bkCcHead {
+  0%, 18%, 100% { transform: rotate(0deg); }
+  38%, 48%      { transform: rotate(-24deg); }
+  62%           { transform: rotate(4deg); }
+  82%, 92%      { transform: rotate(26deg); }
+}
+
+/* ---------------------------------------------------------------------
+   7) BARBELL BENCH PRESS – chu kỳ 4400ms, 4 nhịp × 1100ms
+      Part 1: FRONT VIEW (.baki-motion-bench-front)
+      Part 2: SIDE VIEW  (.baki-motion-bench-side)
+      0–22%   P1  Ép bả vai & giữ thanh ổn định (tay thẳng trên cao)
+      22–48%  P2  Hạ thanh kiểm soát xuống ngực
+      48–74%  P3  Giữ căng ngực tại điểm đáy
+      74–100% P4  Đẩy bùng nổ & khóa nhẹ khuỷu tay
+   --------------------------------------------------------------------- */
+.baki-motion-bench-front .baki-part,
+.baki-motion-bench-side  .baki-part { animation-timing-function: ease-in-out; }
+
+/* Front View */
+.baki-motion-bench-front .bp-f-bar     { animation-name: bkBpFrontBar; }
+.baki-motion-bench-front .bp-f-upper-l { animation-name: bkBpFrontUpperL; }
+.baki-motion-bench-front .bp-f-fore-l  { animation-name: bkBpFrontForeL; }
+.baki-motion-bench-front .bp-f-upper-r { animation-name: bkBpFrontUpperR; }
+.baki-motion-bench-front .bp-f-fore-r  { animation-name: bkBpFrontForeR; }
+
+.pv-bp-f-sh-l { transform-origin: 86px 104px; }
+.pv-bp-f-el-l { transform-origin: 76px 72px; }
+.pv-bp-f-sh-r { transform-origin: 134px 104px; }
+.pv-bp-f-el-r { transform-origin: 144px 72px; }
+
+@keyframes bkBpFrontBar {
+  0%, 22%, 100% { transform: translateY(0px); }
+  48%, 74%      { transform: translateY(46px); }
+}
+@keyframes bkBpFrontUpperL {
+  0%, 22%, 100% { transform: rotate(0deg); }
+  48%, 74%      { transform: rotate(-96deg); }
+}
+@keyframes bkBpFrontForeL {
+  0%, 22%, 100% { transform: rotate(0deg); }
+  48%, 74%      { transform: rotate(138deg); }
+}
+@keyframes bkBpFrontUpperR {
+  0%, 22%, 100% { transform: rotate(0deg); }
+  48%, 74%      { transform: rotate(96deg); }
+}
+@keyframes bkBpFrontForeR {
+  0%, 22%, 100% { transform: rotate(0deg); }
+  48%, 74%      { transform: rotate(-138deg); }
+}
+
+/* Side View (đầu bên trái, chân bên phải: khuỷu tay hạ xuống & hướng về phía hông/chân, cẳng tay thẳng đứng) */
+.baki-motion-bench-side .bp-s-bar   { animation-name: bkBpSideBar; }
+.baki-motion-bench-side .bp-s-upper { animation-name: bkBpSideUpper; }
+.baki-motion-bench-side .bp-s-fore  { animation-name: bkBpSideFore; }
+
+.pv-bp-s-sh { transform-origin: 74px 122px; }
+.pv-bp-s-el { transform-origin: 76px 94px; }
+
+@keyframes bkBpSideBar {
+  0%, 22%, 100% { transform: translate(0px, 0px); }
+  48%, 74%      { transform: translate(16px, 44px); }
+}
+@keyframes bkBpSideUpper {
+  0%, 22%, 100% { transform: rotate(0deg); }
+  48%, 74%      { transform: rotate(116deg); }
+}
+@keyframes bkBpSideFore {
+  0%, 22%, 100% { transform: rotate(0deg); }
+  48%, 74%      { transform: rotate(-124deg); }
+}
+
+/* ---------------------------------------------------------------------
+   8) FRONT / SIDE VIEW BỔ SUNG CHO PUSH-UP, PULL-UP, CAT-COW
+   --------------------------------------------------------------------- */
+/* Push-up Front View */
+.baki-motion-pushup-front .baki-part    { animation-timing-function: ease-in-out; }
+.baki-motion-pushup-front .psh-f-torso  { animation-name: bkPshFrontTorso; }
+.baki-motion-pushup-front .psh-f-up-l   { animation-name: bkPshFrontUpL; }
+.baki-motion-pushup-front .psh-f-fore-l { animation-name: bkPshFrontForeL; }
+.baki-motion-pushup-front .psh-f-up-r   { animation-name: bkPshFrontUpR; }
+.baki-motion-pushup-front .psh-f-fore-r { animation-name: bkPshFrontForeR; }
+
+.pv-psh-f-sh-l { transform-origin: 86px 104px; }
+.pv-psh-f-el-l { transform-origin: 72px 144px; }
+.pv-psh-f-sh-r { transform-origin: 134px 104px; }
+.pv-psh-f-el-r { transform-origin: 148px 144px; }
+
+@keyframes bkPshFrontTorso {
+  0%, 22%, 100% { transform: translateY(0px); }
+  48%, 74%      { transform: translateY(48px); }
+}
+@keyframes bkPshFrontUpL {
+  0%, 22%, 100% { transform: rotate(0deg); }
+  48%, 74%      { transform: rotate(84deg); }
+}
+@keyframes bkPshFrontForeL {
+  0%, 22%, 100% { transform: rotate(0deg); }
+  48%, 74%      { transform: rotate(-113deg); }
+}
+@keyframes bkPshFrontUpR {
+  0%, 22%, 100% { transform: rotate(0deg); }
+  48%, 74%      { transform: rotate(-84deg); }
+}
+@keyframes bkPshFrontForeR {
+  0%, 22%, 100% { transform: rotate(0deg); }
+  48%, 74%      { transform: rotate(113deg); }
+}
+
+/* Pull-up Side View */
+.baki-motion-pullup-side .baki-part  { animation-timing-function: ease-in-out; }
+.baki-motion-pullup-side .pu-s-body  { animation-name: bkPuSideBody; }
+.baki-motion-pullup-side .pu-s-upper { animation-name: bkPuSideUpper; }
+.baki-motion-pullup-side .pu-s-fore  { animation-name: bkPuSideFore; }
+
+.pv-pu-s-sh { transform-origin: 106px 86px; }
+.pv-pu-s-el { transform-origin: 110px 51px; }
+
+@keyframes bkPuSideBody {
+  0%, 100% { transform: translateY(0px); }
+  25%      { transform: translateY(-4px); }
+  50%, 75% { transform: translateY(-46px); }
+}
+@keyframes bkPuSideUpper {
+  0%, 100% { transform: rotate(0deg); }
+  25%      { transform: rotate(-16deg); }
+  50%, 75% { transform: rotate(-168deg); }
+}
+@keyframes bkPuSideFore {
+  0%, 100% { transform: rotate(0deg); }
+  25%      { transform: rotate(18deg); }
+  50%, 75% { transform: rotate(180deg); }
+}
+
+/* Cat-Cow Front View */
+.baki-motion-catcow-front .baki-part   { animation-timing-function: ease-in-out; }
+.baki-motion-catcow-front .cc-f-spine  { animation-name: bkCcFrontSpine; }
+.baki-motion-catcow-front .cc-f-chest  { animation-name: bkCcFrontChest; }
+.baki-motion-catcow-front .cc-f-head   { animation-name: bkCcFrontHead; }
+
+@keyframes bkCcFrontSpine {
+  0%, 18%, 100% { transform: translateY(0px); }
+  38%, 48%      { transform: translateY(10px); }
+  62%           { transform: translateY(-2px); }
+  82%, 92%      { transform: translateY(-18px); }
+}
+@keyframes bkCcFrontChest {
+  0%, 18%, 100% { transform: translateY(0px); }
+  38%, 48%      { transform: translateY(5px); }
+  62%           { transform: translateY(-2px); }
+  82%, 92%      { transform: translateY(-8px); }
+}
+@keyframes bkCcFrontHead {
+  0%, 18%, 100% { transform: translateY(0px); }
+  38%, 48%      { transform: translateY(-13px); }
+  62%           { transform: translateY(2px); }
+  82%, 92%      { transform: translateY(16px); }
+}
+
+/* ---------- Filter Pills & Toggle ---------- */
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border: 1.5px solid #e5e7eb;
+  background: #ffffff;
+  color: #4b5563;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.filter-pill:hover {
+  border-color: #10b981;
+  color: #059669;
+}
+.filter-pill.active {
+  background: var(--fg-gradient);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+}

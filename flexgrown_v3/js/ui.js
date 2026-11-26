@@ -131,6 +131,29 @@ const FlexUI = (() => {
     });
   }
 
+  /* ---------- Safe DOM & Image Helpers ---------- */
+  function createEl(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function createSafeImage(src, alt, className, fallbackSrc) {
+    const img = document.createElement('img');
+    img.src = src || fallbackSrc;
+    img.alt = alt || '';
+    if (className) img.className = className;
+    img.loading = 'lazy';
+    img.addEventListener('error', () => {
+      if (fallbackSrc && img.src !== fallbackSrc && !img.dataset.fallbackApplied) {
+        img.dataset.fallbackApplied = '1';
+        img.src = fallbackSrc;
+      }
+    });
+    return img;
+  }
+
   /* ---------- PUBLIC API ---------- */
   return {
     toast,
@@ -138,6 +161,8 @@ const FlexUI = (() => {
     initMobileMenu,
     updateNavAuth,
     formatNumber,
-    initScrollReveal
+    initScrollReveal,
+    createEl,
+    createSafeImage
   };
 })();

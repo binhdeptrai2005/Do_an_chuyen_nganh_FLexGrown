@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240" role="img" aria-label="Downward-Facing Dog">
+  <defs>
+    <linearGradient id="bg-downward-facing-dog" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="skin-downward-facing-dog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="pants-downward-facing-dog" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="240" fill="url(#bg-downward-facing-dog)"/>
+  <circle cx="330" cy="48" r="70" fill="#34d399" opacity="0.10"/>
+  <circle cx="70" cy="200" r="55" fill="#34d399" opacity="0.08"/>
+  <line x1="36" y1="204" x2="364" y2="204" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5" opacity="0.55"/>
+      <rect x="64" y="196" width="272" height="8" rx="4" fill="#10b981" opacity="0.7"/>
+    <path d="M114 194 L188 76" stroke="url(#skin-downward-facing-dog)" stroke-width="14" stroke-linecap="round"/>
+    <polygon points="172,94 202,72 210,96 184,110" fill="url(#pants-downward-facing-dog)"/>
+    <path d="M196 86 L278 194" stroke="url(#skin-downward-facing-dog)" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="236" cy="128" r="13" fill="url(#skin-downward-facing-dog)"/>
+    <path d="M225 120 L220 109 L230 113 L235 103 L241 113 L249 107 L246 118 Q235 114 225 120 Z" fill="#111827"/>
+  <rect x="304" y="14" width="82" height="22" rx="11" fill="rgba(15,23,42,0.55)" stroke="#34d399" stroke-opacity="0.45"/>
+  <text x="345" y="28.5" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#f8fafc">YOGA</text>
+</svg>

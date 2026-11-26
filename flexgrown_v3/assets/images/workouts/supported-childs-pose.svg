@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240" role="img" aria-label="Supported Child's Pose">
+  <defs>
+    <linearGradient id="bg-supported-childs-pose" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="skin-supported-childs-pose" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="pants-supported-childs-pose" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="240" fill="url(#bg-supported-childs-pose)"/>
+  <circle cx="330" cy="48" r="70" fill="#34d399" opacity="0.10"/>
+  <circle cx="70" cy="200" r="55" fill="#34d399" opacity="0.08"/>
+  <line x1="36" y1="204" x2="364" y2="204" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5" opacity="0.55"/>
+      <rect x="64" y="196" width="272" height="8" rx="4" fill="#10b981" opacity="0.7"/>
+    <rect x="164" y="160" width="112" height="34" rx="16" fill="#38bdf8" opacity="0.85" stroke="#bae6fd" stroke-width="2"/>
+    <path d="M108 190 L152 190 L132 158" stroke="url(#skin-supported-childs-pose)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="112" y="148" width="38" height="24" rx="8" fill="url(#pants-supported-childs-pose)"/>
+    <path d="M142 154 Q188 138 232 152" stroke="url(#skin-supported-childs-pose)" stroke-width="22" stroke-linecap="round" fill="none"/>
+    <path d="M226 156 L278 176" stroke="url(#skin-supported-childs-pose)" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="248" cy="144" r="13" fill="url(#skin-supported-childs-pose)"/>
+    <path d="M236 137 L230 126 L241 130 L246 120 L252 130 L261 124 L258 135 Q247 130 236 137 Z" fill="#111827"/>
+  <rect x="304" y="14" width="82" height="22" rx="11" fill="rgba(15,23,42,0.55)" stroke="#34d399" stroke-opacity="0.45"/>
+  <text x="345" y="28.5" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#f8fafc">YOGA</text>
+</svg>
