@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký – FlexGrown</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="font-sans antialiased bg-gray-50 min-h-screen flex items-center justify-center p-4">
+
+  <div class="w-full max-w-md">
+    <!-- Logo -->
+    <div class="text-center mb-8">
+      <a href="../index.html" class="inline-flex items-center gap-2 text-3xl font-extrabold text-gray-900">
+        <i class="fas fa-heartbeat text-emerald-500"></i>
+        Flex<span class="text-emerald-500">Grown</span>
+      </a>
+      <p class="text-gray-500 mt-2">Tạo tài khoản mới – hoàn toàn miễn phí</p>
+    </div>
+
+    <!-- Register Card -->
+    <div class="bg-white rounded-2xl shadow-xl border border-gray-100 p-8 animate-fade-in-up">
+      <form id="register-form" onsubmit="handleRegister(event)" novalidate>
+        <!-- Name -->
+        <div class="mb-4">
+          <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+            <i class="fas fa-user text-emerald-500 mr-1"></i> Họ và tên
+          </label>
+          <input type="text" id="reg-name" class="form-input" placeholder="Nguyễn Văn A" required>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-4">
+          <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+            <i class="fas fa-envelope text-emerald-500 mr-1"></i> Email
+          </label>
+          <input type="email" id="reg-email" class="form-input" placeholder="email@example.com" required>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-4">
+          <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+            <i class="fas fa-lock text-emerald-500 mr-1"></i> Mật khẩu
+          </label>
+          <div class="relative">
+            <input type="password" id="reg-password" class="form-input pr-10" placeholder="Tối thiểu 6 ký tự, gồm chữ và số" required>
+            <button type="button" onclick="togglePassword('reg-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+          <!-- Password Strength -->
+          <div id="pw-strength" class="mt-2 hidden">
+            <div class="flex gap-1">
+              <div id="pw-bar-1" class="h-1 flex-1 rounded-full bg-gray-200"></div>
+              <div id="pw-bar-2" class="h-1 flex-1 rounded-full bg-gray-200"></div>
+              <div id="pw-bar-3" class="h-1 flex-1 rounded-full bg-gray-200"></div>
+              <div id="pw-bar-4" class="h-1 flex-1 rounded-full bg-gray-200"></div>
+            </div>
+            <p id="pw-label" class="text-xs mt-1 text-gray-500"></p>
+          </div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="mb-6">
+          <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+            <i class="fas fa-lock text-emerald-500 mr-1"></i> Xác nhận mật khẩu
+          </label>
+          <input type="password" id="reg-confirm" class="form-input" placeholder="Nhập lại mật khẩu" required>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn-primary w-full py-3 rounded-xl text-base">
+          <i class="fas fa-user-plus"></i> Đăng ký
+        </button>
+
+        <!-- Error Area -->
+        <div id="reg-errors" class="hidden mt-4 bg-red-50 border border-red-200 rounded-lg p-3">
+          <ul id="reg-error-list" class="text-red-600 text-sm space-y-1"></ul>
+        </div>
+      </form>
+
+      <!-- Divider -->
+      <div class="flex items-center my-6">
+        <hr class="flex-1 border-gray-200">
+        <span class="px-3 text-sm text-gray-400">hoặc</span>
+        <hr class="flex-1 border-gray-200">
+      </div>
+
+      <!-- Login Link -->
+      <p class="text-center text-sm text-gray-500">
+        Đã có tài khoản?
+        <a href="login.html" class="text-emerald-600 font-semibold hover:text-emerald-700">Đăng nhập ngay</a>
+      </p>
+    </div>
+
+    <!-- Back -->
+    <div class="text-center mt-6">
+      <a href="../index.html" class="text-sm text-gray-400 hover:text-gray-600">
+        <i class="fas fa-arrow-left mr-1"></i> Quay về trang chủ
+      </a>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/biometrics.js"></script>
+  <script src="../js/ui.js"></script>
+  <script>
+    // Toggle password
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+      }
+    }
+
+    // Password strength indicator
+    const pwInput = document.getElementById('reg-password');
+    pwInput.addEventListener('input', () => {
+      const val = pwInput.value;
+      const container = document.getElementById('pw-strength');
+      if (!val) { container.classList.add('hidden'); return; }
+      container.classList.remove('hidden');
+
+      let score = 0;
+      if (val.length >= 6) score++;
+      if (/[A-Z]/.test(val)) score++;
+      if (/\d/.test(val)) score++;
+      if (/[!@#$%^&*(),.?":{}|<>]/.test(val)) score++;
+
+      const colors = ['bg-red-400', 'bg-orange-400', 'bg-amber-400', 'bg-emerald-500'];
+      const labels = ['Yếu', 'Trung bình', 'Khá', 'Mạnh'];
+      const labelColors = ['text-red-500', 'text-orange-500', 'text-amber-500', 'text-emerald-600'];
+
+      for (let i = 1; i <= 4; i++) {
+        const bar = document.getElementById('pw-bar-' + i);
+        bar.className = 'h-1 flex-1 rounded-full ' + (i <= score ? colors[score - 1] : 'bg-gray-200');
+      }
+      const lbl = document.getElementById('pw-label');
+      lbl.textContent = labels[score - 1] || '';
+      lbl.className = 'text-xs mt-1 ' + (labelColors[score - 1] || 'text-gray-500');
+    });
+
+    // Xử lý đăng ký (FR01)
+    function handleRegister(e) {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById('reg-name').value,
+        email: document.getElementById('reg-email').value,
+        password: document.getElementById('reg-password').value,
+        confirmPassword: document.getElementById('reg-confirm').value
+      };
+
+      const result = FlexAuth.register(data);
+
+      if (!result.ok) {
+        showErrors(result.errors);
+        return;
+      }
+
+      FlexUI.toast('Đăng ký thành công! Đang chuyển đến thiết lập hồ sơ...', 'success');
+
+      setTimeout(() => {
+        window.location.href = 'profile.html';
+      }, 1000);
+    }
+
+    function showErrors(errors) {
+      const container = document.getElementById('reg-errors');
+      const list = document.getElementById('reg-error-list');
+      list.innerHTML = errors.map(e => `<li><i class="fas fa-exclamation-circle mr-1"></i>${e}</li>`).join('');
+      container.classList.remove('hidden');
+      setTimeout(() => container.classList.add('hidden'), 5000);
+    }
+  </script>
+</body>
+</html>

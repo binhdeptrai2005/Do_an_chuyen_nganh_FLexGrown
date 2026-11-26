@@ -1,0 +1,909 @@
+/* =============================================
+   FlexGrown – Custom Styles (bổ sung Tailwind)
+   ============================================= */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --fg-primary: #10b981;
+  /* emerald-500 */
+  --fg-primary-dark: #059669;
+  /* emerald-600 */
+  --fg-accent: #f59e0b;
+  /* amber-500 */
+  --fg-dark: #111827;
+  /* gray-900 */
+  --fg-body: #1f2937;
+  /* gray-800 */
+  --fg-muted: #6b7280;
+  /* gray-500 */
+  --fg-light: #f9fafb;
+  /* gray-50 */
+  --fg-card: #ffffff;
+  --fg-border: #e5e7eb;
+  /* gray-200 */
+  --fg-danger: #ef4444;
+  --fg-info: #3b82f6;
+  --fg-gradient: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
+}
+
+/* ---------- Global ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--fg-body);
+  background-color: var(--fg-light);
+  line-height: 1.6;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--fg-primary);
+  border-radius: 3px;
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(.9);
+    opacity: .7;
+  }
+
+  70% {
+    transform: scale(1);
+    opacity: .3;
+  }
+
+  100% {
+    transform: scale(.9);
+    opacity: .7;
+  }
+}
+
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Baki Hanma Motion Review Animations */
+@keyframes bakiSquat {
+
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+
+  50% {
+    transform: translateY(18px) scaleY(0.84);
+  }
+}
+
+@keyframes bakiPress {
+
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-9px) scale(1.04);
+  }
+}
+
+@keyframes bakiPull {
+
+  0%,
+  100% {
+    transform: translateY(6px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes bakiCurl {
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes bakiCore {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(2px);
+  }
+}
+
+@keyframes bakiCalf {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes bakiDynamic {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  25% {
+    transform: translate(8px, 10px) scale(0.92);
+  }
+
+  50% {
+    transform: translate(0, -12px) scale(1.05);
+  }
+
+  75% {
+    transform: translate(-8px, 6px) scale(0.95);
+  }
+
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes bakiAuraPulse {
+
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.95);
+  }
+
+  50% {
+    opacity: 0.75;
+    transform: scale(1.08);
+  }
+}
+
+.baki-rig {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation-duration: 1.6s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+.baki-rig.paused {
+  animation-play-state: paused !important;
+}
+
+.baki-motion-squat {
+  animation-name: bakiSquat;
+}
+
+.baki-motion-press {
+  animation-name: bakiPress;
+}
+
+.baki-motion-pull {
+  animation-name: bakiPull;
+}
+
+.baki-motion-curl {
+  animation-name: bakiCurl;
+}
+
+.baki-motion-core {
+  animation-name: bakiCore;
+}
+
+.baki-motion-calf {
+  animation-name: bakiCalf;
+}
+
+.baki-motion-dynamic {
+  animation-name: bakiDynamic;
+}
+
+.baki-aura {
+  transform-box: fill-box;
+  transform-origin: center;
+  /* Đã tắt hiệu ứng phập phồng (nhịp thở). Muốn bật lại: animation: bakiAuraPulse 1.6s ease-in-out infinite; */
+  animation: none;
+  opacity: .55;
+}
+
+.baki-aura.paused {
+  animation-play-state: paused !important;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp .6s ease-out both;
+}
+
+.animate-fade-in {
+  animation: fadeIn .5s ease-out both;
+}
+
+.animate-slide-down {
+  animation: slideDown .4s ease-out both;
+}
+
+.animate-count-up {
+  animation: countUp .5s ease-out both;
+}
+
+.delay-100 {
+  animation-delay: .1s;
+}
+
+.delay-200 {
+  animation-delay: .2s;
+}
+
+.delay-300 {
+  animation-delay: .3s;
+}
+
+.delay-400 {
+  animation-delay: .4s;
+}
+
+.delay-500 {
+  animation-delay: .5s;
+}
+
+/* ---------- Gradient helpers ---------- */
+.bg-fg-gradient {
+  background: var(--fg-gradient);
+}
+
+.text-fg-gradient {
+  background: var(--fg-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---------- Hero Section ---------- */
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  background: linear-gradient(160deg, #064e3b 0%, #065f46 30%, #047857 60%, #10b981 100%);
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* ---------- Card Hover ---------- */
+.card-hover {
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, .1);
+}
+
+/* ---------- Glass Card ---------- */
+.glass-card {
+  background: rgba(255, 255, 255, .1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, .18);
+}
+
+/* ---------- Stat Ring ---------- */
+.stat-ring {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.stat-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 4px solid rgba(16, 185, 129, .2);
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+
+/* ---------- Navbar transparent → solid ---------- */
+.navbar-transparent {
+  background: transparent;
+  transition: background .3s, box-shadow .3s;
+}
+
+.navbar-solid {
+  background: rgba(255, 255, 255, .95);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .08);
+  backdrop-filter: blur(8px);
+}
+
+/* ---------- Form Inputs ---------- */
+.form-input {
+  width: 100%;
+  padding: .625rem 1rem;
+  border: 1.5px solid var(--fg-border);
+  border-radius: .5rem;
+  font-size: .95rem;
+  transition: border-color .2s, box-shadow .2s;
+  outline: none;
+  background: #fff;
+}
+
+.form-input:focus {
+  border-color: var(--fg-primary);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, .15);
+}
+
+.form-input.error {
+  border-color: var(--fg-danger);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, .12);
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .625rem 1.5rem;
+  font-weight: 600;
+  font-size: .95rem;
+  color: #fff;
+  background: var(--fg-gradient);
+  border: none;
+  border-radius: .5rem;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s, opacity .15s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, .3);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .56rem 1.25rem;
+  font-weight: 600;
+  font-size: .95rem;
+  color: var(--fg-primary);
+  background: transparent;
+  border: 2px solid var(--fg-primary);
+  border-radius: .5rem;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+
+.btn-outline:hover {
+  background: var(--fg-primary);
+  color: #fff;
+}
+
+/* ---------- Badge / Tag ---------- */
+.badge {
+  display: inline-block;
+  padding: .15rem .6rem;
+  font-size: .75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  line-height: 1.4;
+}
+
+/* ---------- Toast ---------- */
+.toast-container {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+.toast {
+  padding: .75rem 1.25rem;
+  border-radius: .5rem;
+  color: #fff;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+  animation: slideDown .4s ease-out both;
+}
+
+.toast-success {
+  background: var(--fg-primary-dark);
+}
+
+.toast-error {
+  background: var(--fg-danger);
+}
+
+.toast-info {
+  background: var(--fg-info);
+}
+
+/* ---------- Modal ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .5);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn .2s ease-out both;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 2rem;
+  max-width: 540px;
+  width: 92%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: fadeInUp .3s ease-out both;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, .15);
+}
+
+/* ---------- Progress Bar ---------- */
+.progress-bar {
+  height: .5rem;
+  border-radius: 9999px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--fg-gradient);
+  transition: width .6s ease;
+}
+
+/* ---------- Tab (workout page) ---------- */
+.tab-btn {
+  padding: .5rem 1.25rem;
+  font-weight: 600;
+  font-size: .875rem;
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all .2s;
+  color: var(--fg-muted);
+  background: transparent;
+}
+
+.tab-btn.active {
+  color: #fff;
+  background: var(--fg-gradient);
+  border-color: transparent;
+}
+
+.tab-btn:not(.active):hover {
+  color: var(--fg-primary);
+  border-color: var(--fg-primary);
+}
+
+/* ---------- Workout Card ---------- */
+.workout-card {
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: transform .25s, box-shadow .25s;
+  cursor: pointer;
+}
+
+.workout-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, .1);
+}
+
+.workout-card .card-img {
+  height: 180px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.workout-card .card-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, .55));
+}
+
+/* ---------- Responsive Utilities ---------- */
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: 90vh;
+  }
+
+  .modal-content {
+    padding: 1.25rem;
+  }
+}
+
+/* =====================================================================
+   BAKI HANMA – PHASED MOTIONS (High Knees / Reverse Crunch / Flutter Kicks)
+   Nguyên tắc: 1 chu kỳ = N nhịp (phases) chia đều 0–100% keyframe.
+   - Chu kỳ cố định bằng --baki-cycle (JS gán, tính theo ms của preset).
+   - Tốc độ 0.5x/1x/1.5x điều khiển bằng playbackRate (WAAPI), KHÔNG đổi duration
+     => không bị nhảy pha khi đổi tốc độ.
+   - Mọi bộ phận dùng cùng duration + cùng thời điểm bắt đầu => luôn đồng bộ.
+   ===================================================================== */
+
+/* Rig kiểu "phased" không tự chạy animation ở cấp rig (clock nằm ở .baki-clock) */
+.baki-rig.baki-phased { animation: none; }
+.baki-rig.paused .baki-part,
+.baki-rig.paused .baki-clock { animation-play-state: paused !important; }
+
+/* Bộ phận chuyển động: pivot tính theo toạ độ viewBox (đơn vị px = user unit) */
+.baki-part {
+  transform-box: view-box;
+  animation-duration: var(--baki-cycle, 2400ms);
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(.45, .05, .35, 1);
+  will-change: transform;
+}
+/* Đồng hồ nhịp: phần tử vô hình, JS đọc currentTime để biết đang ở nhịp nào */
+.baki-clock {
+  animation: bkClock var(--baki-cycle, 2400ms) linear infinite;
+  opacity: 0;
+}
+@keyframes bkClock { from { opacity: 0; } to { opacity: 0; } }
+
+/* Pivot (khớp) – side view đứng (High Knees) */
+.pv-hip-s      { transform-origin: 110px 122px; }
+.pv-knee-s     { transform-origin: 110px 156px; }
+.pv-shoulder-s { transform-origin: 110px 70px; }
+/* Pivot – side view nằm ngửa (Reverse Crunch / Flutter Kicks) */
+.pv-hip-l      { transform-origin: 118px 176px; }
+.pv-knee-l     { transform-origin: 158px 176px; }
+.pv-pelvis-l   { transform-origin: 104px 184px; }
+
+/* ---------------------------------------------------------------------
+   1) HIGH KNEES  – chu kỳ 2400ms, 4 nhịp × 600ms
+      0–25%   P1  Nâng gối PHẢI lên cao (tay trái đánh lên)
+      25–50%  P2  Hạ chân phải, chạm sàn nhẹ
+      50–75%  P3  Nâng gối TRÁI lên cao (tay phải đánh lên)
+      75–100% P4  Hạ chân trái, giữ nhịp
+   --------------------------------------------------------------------- */
+.baki-motion-highknees {
+  --hk-knee:  -88deg;   /* đùi gần ngang hông */
+  --hk-shin:   96deg;   /* cẳng chân gập, bàn chân hạ xuống */
+  --hk-trail:   10deg;  /* chân trụ hơi ngả sau */
+  --hk-bounce:  -7px;   /* thân nhún lên khi gối lên */
+}
+.baki-motion-highknees .hk-body    { animation-name: bkHkBody; }
+.baki-motion-highknees .hk-thigh-r { animation-name: bkHkThighR; }
+.baki-motion-highknees .hk-shin-r  { animation-name: bkHkShinR; }
+.baki-motion-highknees .hk-thigh-l { animation-name: bkHkThighL; }
+.baki-motion-highknees .hk-shin-l  { animation-name: bkHkShinL; }
+.baki-motion-highknees .hk-arm-r   { animation-name: bkHkArmR; }
+.baki-motion-highknees .hk-arm-l   { animation-name: bkHkArmL; }
+
+@keyframes bkHkBody {
+  0%, 50%, 100% { transform: translateY(0); }
+  25%, 75%      { transform: translateY(var(--hk-bounce)); }
+}
+@keyframes bkHkThighR {
+  0%, 50%, 100% { transform: rotate(0deg); }
+  25%           { transform: rotate(var(--hk-knee)); }
+  75%           { transform: rotate(var(--hk-trail)); }
+}
+@keyframes bkHkShinR {
+  0%, 50%, 100% { transform: rotate(0deg); }
+  25%           { transform: rotate(var(--hk-shin)); }
+  75%           { transform: rotate(18deg); }
+}
+@keyframes bkHkThighL {
+  0%, 50%, 100% { transform: rotate(0deg); }
+  25%           { transform: rotate(var(--hk-trail)); }
+  75%           { transform: rotate(var(--hk-knee)); }
+}
+@keyframes bkHkShinL {
+  0%, 50%, 100% { transform: rotate(0deg); }
+  25%           { transform: rotate(18deg); }
+  75%           { transform: rotate(var(--hk-shin)); }
+}
+/* Tay đối bên với chân (đánh tay chạy) */
+@keyframes bkHkArmR {
+  0%, 50%, 100% { transform: rotate(0deg); }
+  25%           { transform: rotate(38deg); }
+  75%           { transform: rotate(-42deg); }
+}
+@keyframes bkHkArmL {
+  0%, 50%, 100% { transform: rotate(0deg); }
+  25%           { transform: rotate(-42deg); }
+  75%           { transform: rotate(38deg); }
+}
+
+/* ---------------------------------------------------------------------
+   2) REVERSE CRUNCH – chu kỳ 4000ms, 4 nhịp × 1000ms
+      0–25%   P1  Nằm ngửa, gối gập 90° (tư thế bàn), siết core
+      25–50%  P2  Cuộn hông, kéo gối về ngực
+      50–75%  P3  Đạp chân lên cao, hông rời sàn (đỉnh)
+      75–100% P4  Hạ hông chậm về tư thế bàn
+   --------------------------------------------------------------------- */
+.baki-motion-reversecrunch .rc-pelvis  { animation-name: bkRcPelvis; }
+.baki-motion-reversecrunch .rc-thigh   { animation-name: bkRcThigh; }
+.baki-motion-reversecrunch .rc-shin    { animation-name: bkRcShin; }
+
+@keyframes bkRcPelvis {
+  0%, 25%, 100% { transform: translateY(0) rotate(0deg); }
+  50%           { transform: translateY(-4px)  rotate(-6deg); }
+  75%           { transform: translateY(-9px)  rotate(-12deg); }
+}
+@keyframes bkRcThigh {
+  0%, 25%, 100% { transform: rotate(-90deg); }   /* đùi vuông góc sàn */
+  50%           { transform: rotate(-125deg); }  /* gối về ngực */
+  75%           { transform: rotate(-96deg); }   /* chân thẳng lên trần */
+}
+@keyframes bkRcShin {
+  0%, 25%, 100% { transform: rotate(90deg); }    /* cẳng chân song song sàn */
+  50%           { transform: rotate(150deg); }   /* gập sâu */
+  75%           { transform: rotate(8deg); }     /* gần duỗi thẳng */
+}
+
+/* ---------------------------------------------------------------------
+   3) FLUTTER KICKS – chu kỳ 1600ms, 4 nhịp × 400ms, biên độ nhỏ (±13°)
+      0–25%   P1  Chân PHẢI nhích lên – chân trái xuống
+      25–50%  P2  Hai chân đi qua nhau (chân phải hạ)
+      50–75%  P3  Chân TRÁI nhích lên – chân phải xuống
+      75–100% P4  Hai chân đi qua nhau (chân trái hạ)
+   --------------------------------------------------------------------- */
+.baki-motion-flutter {
+  --fk-mid: -27deg;  /* góc nâng chân so với sàn */
+  --fk-hi:  -40deg;
+  --fk-lo:  -14deg;
+}
+.baki-motion-flutter .fk-thigh-r { animation-name: bkFkR; }
+.baki-motion-flutter .fk-thigh-l { animation-name: bkFkL; }
+.baki-motion-flutter .fk-core    { animation-name: bkFkCore; }
+.baki-motion-flutter .baki-part  { animation-timing-function: ease-in-out; }
+
+@keyframes bkFkR {
+  0%, 50%, 100% { transform: rotate(var(--fk-mid)); }
+  25%           { transform: rotate(var(--fk-hi)); }
+  75%           { transform: rotate(var(--fk-lo)); }
+}
+@keyframes bkFkL {
+  0%, 50%, 100% { transform: rotate(var(--fk-mid)); }
+  25%           { transform: rotate(var(--fk-lo)); }
+  75%           { transform: rotate(var(--fk-hi)); }
+}
+/* Bụng/hông rung rất nhẹ theo nhịp đá */
+@keyframes bkFkCore {
+  0%, 50%, 100% { transform: translateY(0); }
+  25%, 75%      { transform: translateY(-1px); }
+}
+
+/* ---------------------------------------------------------------------
+   4) PULL-UP (KÉO XÀ) – chu kỳ 5200 ms, 4 nhịp × 1300 ms
+      0–25%   P1  Vào form & căng cơ: treo tay thẳng, hạ bả vai (thân nhích lên nhẹ)
+      25–50%  P2  Kéo dứt khoát bằng xô: khuỷu gập, cằm vượt xà
+      50–75%  P3  Giữ đỉnh 1 nhịp
+      75–100% P4  Trả về có kiểm soát: duỗi tay về treo thẳng
+      Khuỷu tay được giải bằng IK 2 đoạn (tay trên + cẳng tay) tại mỗi 5% để bàn tay LUÔN bám xà.
+   --------------------------------------------------------------------- */
+.baki-motion-pullup .baki-part { animation-timing-function: linear; }
+.baki-motion-pullup .pu-body    { animation-name: bkPuBody; }
+.baki-motion-pullup .pu-upper-l { animation-name: bkPuUpperL; }
+.baki-motion-pullup .pu-fore-l  { animation-name: bkPuForeL; }
+.baki-motion-pullup .pu-upper-r { animation-name: bkPuUpperR; }
+.baki-motion-pullup .pu-fore-r  { animation-name: bkPuForeR; }
+.pv-sh-pl { transform-origin: 90px 70px; }   /* vai trái  */
+.pv-el-pl { transform-origin: 86px 43px; }   /* khuỷu trái */
+.pv-sh-pr { transform-origin: 130px 70px; }  /* vai phải  */
+.pv-el-pr { transform-origin: 134px 43px; }  /* khuỷu phải */
+
+@keyframes bkPuBody {
+  0% { transform: translateY(-0.00px); }
+  5% { transform: translateY(-0.42px); }
+  10% { transform: translateY(-1.41px); }
+  15% { transform: translateY(-2.59px); }
+  20% { transform: translateY(-3.58px); }
+  25% { transform: translateY(-4.00px); }
+  30% { transform: translateY(-8.37px); }
+  35% { transform: translateY(-18.78px); }
+  40% { transform: translateY(-31.22px); }
+  45% { transform: translateY(-41.63px); }
+  50% { transform: translateY(-46.00px); }
+  55% { transform: translateY(-46.00px); }
+  60% { transform: translateY(-46.00px); }
+  65% { transform: translateY(-46.00px); }
+  70% { transform: translateY(-46.00px); }
+  75% { transform: translateY(-46.00px); }
+  80% { transform: translateY(-41.22px); }
+  85% { transform: translateY(-29.81px); }
+  90% { transform: translateY(-16.19px); }
+  95% { transform: translateY(-4.78px); }
+  100% { transform: translateY(-0.00px); }
+}
+@keyframes bkPuUpperL {
+  0% { transform: rotate(-1.10deg); }
+  5% { transform: rotate(-7.10deg); }
+  10% { transform: rotate(-13.19deg); }
+  15% { transform: rotate(-18.04deg); }
+  20% { transform: rotate(-21.34deg); }
+  25% { transform: rotate(-22.60deg); }
+  30% { transform: rotate(-33.45deg); }
+  35% { transform: rotate(-52.95deg); }
+  40% { transform: rotate(-74.67deg); }
+  45% { transform: rotate(-98.81deg); }
+  50% { transform: rotate(-114.61deg); }
+  55% { transform: rotate(-114.61deg); }
+  60% { transform: rotate(-114.61deg); }
+  65% { transform: rotate(-114.61deg); }
+  70% { transform: rotate(-114.61deg); }
+  75% { transform: rotate(-114.61deg); }
+  80% { transform: rotate(-97.57deg); }
+  85% { transform: rotate(-72.05deg); }
+  90% { transform: rotate(-48.45deg); }
+  95% { transform: rotate(-24.83deg); }
+  100% { transform: rotate(-1.10deg); }
+}
+@keyframes bkPuForeL {
+  0% { transform: rotate(2.19deg); }
+  5% { transform: rotate(14.08deg); }
+  10% { transform: rotate(25.94deg); }
+  15% { transform: rotate(35.25deg); }
+  20% { transform: rotate(41.51deg); }
+  25% { transform: rotate(43.88deg); }
+  30% { transform: rotate(63.87deg); }
+  35% { transform: rotate(97.16deg); }
+  40% { transform: rotate(127.49deg); }
+  45% { transform: rotate(148.69deg); }
+  50% { transform: rotate(156.08deg); }
+  55% { transform: rotate(156.08deg); }
+  60% { transform: rotate(156.08deg); }
+  65% { transform: rotate(156.08deg); }
+  70% { transform: rotate(156.08deg); }
+  75% { transform: rotate(156.08deg); }
+  80% { transform: rotate(147.93deg); }
+  85% { transform: rotate(124.35deg); }
+  90% { transform: rotate(89.87deg); }
+  95% { transform: rotate(48.04deg); }
+  100% { transform: rotate(2.19deg); }
+}
+@keyframes bkPuUpperR {
+  0% { transform: rotate(1.10deg); }
+  5% { transform: rotate(7.10deg); }
+  10% { transform: rotate(13.19deg); }
+  15% { transform: rotate(18.04deg); }
+  20% { transform: rotate(21.34deg); }
+  25% { transform: rotate(22.60deg); }
+  30% { transform: rotate(33.45deg); }
+  35% { transform: rotate(52.95deg); }
+  40% { transform: rotate(74.67deg); }
+  45% { transform: rotate(98.81deg); }
+  50% { transform: rotate(114.61deg); }
+  55% { transform: rotate(114.61deg); }
+  60% { transform: rotate(114.61deg); }
+  65% { transform: rotate(114.61deg); }
+  70% { transform: rotate(114.61deg); }
+  75% { transform: rotate(114.61deg); }
+  80% { transform: rotate(97.57deg); }
+  85% { transform: rotate(72.05deg); }
+  90% { transform: rotate(48.45deg); }
+  95% { transform: rotate(24.83deg); }
+  100% { transform: rotate(1.10deg); }
+}
+@keyframes bkPuForeR {
+  0% { transform: rotate(-2.19deg); }
+  5% { transform: rotate(-14.08deg); }
+  10% { transform: rotate(-25.94deg); }
+  15% { transform: rotate(-35.25deg); }
+  20% { transform: rotate(-41.51deg); }
+  25% { transform: rotate(-43.88deg); }
+  30% { transform: rotate(-63.87deg); }
+  35% { transform: rotate(-97.16deg); }
+  40% { transform: rotate(-127.49deg); }
+  45% { transform: rotate(-148.69deg); }
+  50% { transform: rotate(-156.08deg); }
+  55% { transform: rotate(-156.08deg); }
+  60% { transform: rotate(-156.08deg); }
+  65% { transform: rotate(-156.08deg); }
+  70% { transform: rotate(-156.08deg); }
+  75% { transform: rotate(-156.08deg); }
+  80% { transform: rotate(-147.93deg); }
+  85% { transform: rotate(-124.35deg); }
+  90% { transform: rotate(-89.87deg); }
+  95% { transform: rotate(-48.04deg); }
+  100% { transform: rotate(-2.19deg); }
+}

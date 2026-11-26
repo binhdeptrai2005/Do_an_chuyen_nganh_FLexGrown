@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh sách Bài tập – FlexGrown</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="font-sans antialiased bg-gray-50 min-h-screen">
+
+  <!-- NAVBAR -->
+  <nav class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="../index.html" class="flex items-center gap-2 font-extrabold text-xl text-gray-900">
+          <i class="fas fa-heartbeat text-emerald-500"></i>
+          Flex<span class="text-emerald-500">Grown</span>
+        </a>
+        <div class="hidden md:flex items-center gap-6">
+          <a href="profile.html" class="text-sm font-medium text-gray-600 hover:text-emerald-600">Hồ sơ</a>
+          <a href="workouts.html" class="text-sm font-semibold text-emerald-600">Bài tập</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="user-name" class="text-sm font-medium text-gray-700 hidden sm:inline"></span>
+          <button onclick="FlexAuth.logout(); window.location.href='login.html';"
+            class="text-sm text-red-500 hover:text-red-700 font-medium">
+            <i class="fas fa-sign-out-alt mr-1"></i><span class="hidden sm:inline">Đăng xuất</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Page Header -->
+    <div class="mb-8 animate-fade-in-up">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 class="text-2xl lg:text-3xl font-extrabold text-gray-900 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center">
+              <i class="fas fa-dumbbell"></i>
+            </div>
+            Danh sách Bài tập
+          </h1>
+          <p class="text-gray-500 mt-1">Khám phá bài tập, xem review chuyển động model Baki Hanma và ghi nhận calo
+            (FR12).</p>
+        </div>
+        <!-- Calo burned today -->
+        <div
+          class="bg-gradient-to-r from-amber-500 to-orange-500 rounded-2xl px-6 py-3 text-white flex items-center gap-3 shadow-lg">
+          <i class="fas fa-fire-flame-curved text-2xl"></i>
+          <div>
+            <div class="text-xs opacity-80">Calo tiêu hao hôm nay</div>
+            <div id="today-calo" class="text-xl font-extrabold">0 kcal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FILTER PANEL ===== -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 mb-8 animate-fade-in-up delay-100">
+      <div class="flex items-center gap-2 mb-4">
+        <i class="fas fa-filter text-emerald-500"></i>
+        <span class="font-bold text-gray-900">Bộ lọc bài tập</span>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- Keyword -->
+        <div>
+          <label class="block text-xs font-semibold text-gray-500 mb-1">Tìm kiếm</label>
+          <div class="relative">
+            <input type="text" id="f-keyword" class="form-input pl-9 text-sm" placeholder="Tên bài tập...">
+            <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+          </div>
+        </div>
+        <!-- Muscle Group -->
+        <div>
+          <label class="block text-xs font-semibold text-gray-500 mb-1">Nhóm cơ</label>
+          <select id="f-muscle" class="form-input text-sm">
+            <option value="all">Tất cả nhóm cơ</option>
+          </select>
+        </div>
+        <!-- Goal -->
+        <div>
+          <label class="block text-xs font-semibold text-gray-500 mb-1">Mục tiêu</label>
+          <select id="f-goal" class="form-input text-sm">
+            <option value="all">Tất cả mục tiêu</option>
+          </select>
+        </div>
+        <!-- Age Group -->
+        <div>
+          <label class="block text-xs font-semibold text-gray-500 mb-1">Độ tuổi</label>
+          <select id="f-age" class="form-input text-sm">
+            <option value="all">Tất cả độ tuổi</option>
+          </select>
+        </div>
+        <!-- Difficulty -->
+        <div>
+          <label class="block text-xs font-semibold text-gray-500 mb-1">Độ khó</label>
+          <select id="f-diff" class="form-input text-sm">
+            <option value="all">Tất cả</option>
+            <option value="Dễ">Dễ</option>
+            <option value="Trung bình">Trung bình</option>
+            <option value="Khó">Khó</option>
+          </select>
+        </div>
+      </div>
+      <!-- Filter Result Count -->
+      <div class="mt-4 flex items-center justify-between">
+        <p id="filter-count" class="text-sm text-gray-500">Hiển thị 0 bài tập</p>
+        <button onclick="clearFilters()" class="text-sm text-emerald-600 hover:text-emerald-700 font-medium">
+          <i class="fas fa-rotate-left mr-1"></i>Xóa bộ lọc
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== WORKOUT GRID ===== -->
+    <div id="workout-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Cards generated by JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-16">
+      <i class="fas fa-search text-6xl text-gray-200 mb-4"></i>
+      <h3 class="text-lg font-bold text-gray-500">Không tìm thấy bài tập</h3>
+      <p class="text-gray-400 text-sm">Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm.</p>
+    </div>
+  </main>
+
+  <!-- ===== WORKOUT DETAIL MODAL ===== -->
+  <div id="workout-modal" class="hidden">
+    <div class="modal-overlay" onclick="closeModal(event)">
+      <div class="modal-content max-w-2xl w-full mx-4" onclick="event.stopPropagation()">
+        <div id="modal-body">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LOG WORKOUT MODAL ===== -->
+  <div id="log-modal" class="hidden">
+    <div class="modal-overlay" onclick="closeLogModal(event)">
+      <div class="modal-content max-w-lg w-full mx-4" onclick="event.stopPropagation()">
+        <div id="log-modal-body">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/biometrics.js"></script>
+  <script src="../js/workout.js"></script>
+  <script src="../js/ui.js"></script>
+  <script>
+    let currentUser = null;
+    let currentUserBio = null;
+    let bakiMotionPlaying = true;
+    let bakiSpeed = 1;
+    let bakiPhaseIndex = 0;
+    let bakiPhaseTimer = null;
+    let bakiPhaseRaf = null;       // rAF đọc đồng hồ nhịp (rig phased)
+    let bakiClockAnim = null;      // animation 'bkClock' dùng làm đồng hồ
+    let bakiActiveMotion = null;   // motion đang hiển thị trong modal
+
+    document.addEventListener('DOMContentLoaded', () => {
+      currentUser = FlexAuth.currentUser();
+      if (currentUser) {
+        document.getElementById('user-name').textContent = currentUser.name;
+        currentUserBio = FlexBio.getBio(currentUser.id);
+        updateTodayCalo();
+      }
+
+      populateFilters();
+      renderWorkouts();
+      ['f-keyword', 'f-muscle', 'f-goal', 'f-age', 'f-diff'].forEach(id => {
+        document.getElementById(id).addEventListener(id === 'f-keyword' ? 'input' : 'change', renderWorkouts);
+      });
+    });
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ===== Populate filter options =====
+    function populateFilters() {
+      const muscleSelect = document.getElementById('f-muscle');
+      FlexData.MUSCLE_GROUPS.forEach(g => {
+        muscleSelect.innerHTML += `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`;
+      });
+
+      const goalSelect = document.getElementById('f-goal');
+      FlexData.WORKOUT_GOALS.forEach(g => {
+        goalSelect.innerHTML += `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`;
+      });
+
+      const ageSelect = document.getElementById('f-age');
+      FlexData.AGE_GROUPS.forEach(g => {
+        ageSelect.innerHTML += `<option value="${escapeHtml(g.key)}">${escapeHtml(g.label)}</option>`;
+      });
+    }
+
+    // ===== Render Workout Cards =====
+    function renderWorkouts() {
+      const filters = {
+        keyword: document.getElementById('f-keyword').value,
+        muscleGroup: document.getElementById('f-muscle').value,
+        goal: document.getElementById('f-goal').value,
+        ageGroup: document.getElementById('f-age').value,
+        difficulty: document.getElementById('f-diff').value
+      };
+      const workouts = FlexWorkout.filter(filters);
+      const grid = document.getElementById('workout-grid');
+      const emptyState = document.getElementById('empty-state');
+
+      document.getElementById('filter-count').textContent = `Hiển thị ${workouts.length} bài tập`;
+
+      if (!workouts.length) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = workouts.map((w, i) => `
+        <div class="workout-card bg-white shadow-sm border border-gray-100 animate-fade-in-up" style="animation-delay:${i * 0.05}s" onclick="openDetail('${escapeHtml(w.id)}')">
+          <div class="card-img" style="background-image: url('${escapeHtml(w.thumbnail)}')">
+            <div class="absolute top-3 left-3 z-10 flex gap-2">
+              <span class="badge ${difficultyBadge(w.difficulty)}">${escapeHtml(w.difficulty)}</span>
+            </div>
+            <div class="absolute bottom-3 left-3 right-3 z-10">
+              <h3 class="text-white font-bold text-sm drop-shadow-lg">${escapeHtml(w.name)}</h3>
+            </div>
+          </div>
+          <div class="p-4">
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              <span class="badge bg-purple-100 text-purple-700">${escapeHtml(w.muscleGroup)}</span>
+              <span class="badge bg-amber-100 text-amber-700">METs: ${escapeHtml(w.mets)}</span>
+              <span class="badge bg-emerald-100 text-emerald-700"><i class="fas fa-person-running mr-1"></i>Baki Review</span>
+            </div>
+            <p class="text-gray-500 text-xs line-clamp-2 mb-3">${escapeHtml(w.description)}</p>
+            <div class="flex items-center justify-between">
+              <div class="flex gap-1">
+                ${w.goals.slice(0, 2).map(g => `<span class="text-xs text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">${escapeHtml(g)}</span>`).join('')}
+              </div>
+              <button class="text-emerald-600 hover:text-emerald-700 text-sm font-semibold" onclick="event.stopPropagation(); openLogForm('${escapeHtml(w.id)}')">
+                <i class="fas fa-plus-circle mr-1"></i>Ghi
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function difficultyBadge(d) {
+      const map = {
+        'Dễ': 'bg-emerald-500 text-white',
+        'Trung bình': 'bg-amber-500 text-white',
+        'Khó': 'bg-red-500 text-white'
+      };
+      return map[d] || 'bg-gray-500 text-white';
+    }
+
+    function clearFilters() {
+      document.getElementById('f-keyword').value = '';
+      document.getElementById('f-muscle').value = 'all';
+      document.getElementById('f-goal').value = 'all';
+      document.getElementById('f-age').value = 'all';
+      document.getElementById('f-diff').value = 'all';
+      renderWorkouts();
+    }
+
+    // ===== Baki Hanma Motion Review Helpers =====
+    function getMotionSpec(w) {
+      // Ưu tiên chuyển động đặc thù theo tên bài tập (High Knees, Reverse Crunch, Flutter Kicks...)
+      const special = FlexData.resolveMotion ? FlexData.resolveMotion(w) : null;
+      const preset = special || (FlexData.MOTION_PRESETS && FlexData.MOTION_PRESETS[w.muscleGroup]) || {
+        mode: 'dynamic',
+        stance: 'Giữ thăng bằng và kiểm soát chuyển động',
+        phases: ['Vào tư thế', 'Thực hiện chuyển động', 'Duy trì nhịp', 'Hồi phục']
+      };
+      const review = w.bakiReview || {};
+      return {
+        modelName: review.modelName || 'Baki Hanma',
+        mode: preset.mode,
+        stance: preset.stance,
+        phases: preset.phases,
+        cycleMs: preset.cycleMs || null,
+        focusNote: review.focusNote || `Baki Hanma minh họa chuyển động ${w.name} đúng trục cơ và nhịp thở.`,
+        tempo: review.tempo || 'Kiểm soát nhịp nhàng – không giật cục',
+        commonMistake: review.commonMistake || w.tips || 'Giữ form chuẩn trước khi tăng mức tạ hoặc tốc độ.'
+      };
+    }
+
+    // ===== Rig SVG theo từng chế độ =====
+    const BAKI_PHASED_MODES = ['highknees', 'reversecrunch', 'flutter', 'pullup'];
+
+    const BAKI_PHASED_DEFS = `
+      <defs>
+        <linearGradient id="bakiSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+        <linearGradient id="bakiPants" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/></linearGradient>
+        <!-- userSpaceOnUse: stroke thẳng đứng/nằm ngang (bbox = 0) vẫn hiển thị đúng -->
+        <linearGradient id="bakiLimb" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="190"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+      </defs>`;
+
+    // Side view ĐỨNG (quay mặt sang phải) – High Knees. Pose khởi đầu: đứng thẳng, hai chân chạm sàn.
+    function bakiStandingSideRig(mode, cycleMs) {
+      const limb = 'stroke="url(#bakiLimb)" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+      return `
+        <ellipse id="baki-aura" cx="110" cy="187" rx="46" ry="9" fill="rgba(16,185,129,0.28)" class="baki-aura"/>
+        <line x1="25" y1="188" x2="195" y2="188" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>
+        <g id="baki-rig" class="baki-rig baki-phased baki-motion-${mode}" style="--baki-cycle:${cycleMs}ms">
+          <g class="baki-clock"></g>
+          <g class="baki-part hk-body">
+            <!-- Tay & chân XA camera (lệch trái + mờ để tạo chiều sâu) -->
+            <g transform="translate(-7 0)" opacity=".7">
+              <g class="baki-part pv-shoulder-s hk-arm-l">
+                <path d="M110 70 L106 96 L124 92" ${limb} stroke-width="10"/>
+              </g>
+              <g class="baki-part pv-hip-s hk-thigh-l">
+                <path d="M110 122 L110 156" ${limb} stroke-width="13"/>
+                <g class="baki-part pv-knee-s hk-shin-l">
+                  <path d="M110 156 L110 184" ${limb} stroke-width="12"/>
+                  <path d="M110 185 L125 185" ${limb} stroke-width="8"/>
+                </g>
+              </g>
+            </g>
+            <!-- Chân GẦN camera: nằm dưới quần để quần phủ gốc đùi -->
+            <g class="baki-part pv-hip-s hk-thigh-r">
+              <path d="M110 122 L110 156" ${limb} stroke-width="14"/>
+              <g class="baki-part pv-knee-s hk-shin-r">
+                <path d="M110 156 L110 184" ${limb} stroke-width="12"/>
+                <path d="M110 185 L125 185" ${limb} stroke-width="8"/>
+              </g>
+            </g>
+            <!-- Thân, quần, cổ, đầu -->
+            <path d="M97 62 L124 64 L121 118 L99 118 Z" fill="url(#bakiSkin)"/>
+            <path d="M100 80 Q115 88 123 77" stroke="#78350f" stroke-width="2" fill="none" opacity=".5"/>
+            <path d="M98 112 L122 112 L124 134 L97 134 Z" fill="url(#bakiPants)"/>
+            <rect x="106" y="54" width="12" height="12" rx="4" fill="url(#bakiLimb)"/>
+            <circle cx="112" cy="42" r="15" fill="url(#bakiSkin)"/>
+            <path d="M98 36 L86 30 L97 28 L92 17 L105 24 L110 12 L117 24 L127 20 L124 32 Q112 26 98 36 Z" fill="#111827"/>
+            <line x1="116" y1="43" x2="124" y2="45" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Tay GẦN camera -->
+            <g class="baki-part pv-shoulder-s hk-arm-r">
+              <path d="M110 70 L106 96 L124 92" ${limb} stroke-width="11"/>
+              <circle cx="125" cy="92" r="6" fill="#b45309"/>
+            </g>
+          </g>
+        </g>`;
+    }
+
+    // Side view NẰM NGỬA (đầu bên trái) – Reverse Crunch & Flutter Kicks.
+    // Pose khởi đầu (hình học nghỉ): hai chân duỗi thẳng sát sàn; keyframe sẽ xoay quanh khớp hông (118,176) & gối (158,176).
+    function bakiLyingSideRig(mode, cycleMs) {
+      const limb = 'stroke="url(#bakiLimb)" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+      const leg = (thighCls, shinCls) => `
+        <g class="baki-part pv-hip-l ${thighCls}">
+          <path d="M118 176 L158 176" ${limb} stroke-width="13"/>
+          <g class="baki-part pv-knee-l ${shinCls}">
+            <path d="M158 176 L196 176" ${limb} stroke-width="11"/>
+            <path d="M196 176 L199 165" ${limb} stroke-width="8"/>
+          </g>
+        </g>`;
+      return `
+        <ellipse id="baki-aura" cx="112" cy="188" rx="78" ry="8" fill="rgba(16,185,129,0.28)" class="baki-aura"/>
+        <line x1="10" y1="188" x2="210" y2="188" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>
+        <g id="baki-rig" class="baki-rig baki-phased baki-motion-${mode}" style="--baki-cycle:${cycleMs}ms">
+          <g class="baki-clock"></g>
+          <!-- Đầu, thân trên, tay: ép sàn (flutter: rung rất nhẹ theo nhịp) -->
+          <g class="baki-part fk-core">
+            <circle cx="32" cy="174" r="14" fill="url(#bakiSkin)"/>
+            <path d="M20 166 L12 154 L24 158 L27 145 L35 157 L44 148 L43 161 L48 158 L44 168 Q30 158 20 166 Z" fill="#111827"/>
+            <line x1="36" y1="169" x2="44" y2="171" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="46" y="164" width="64" height="24" rx="12" fill="url(#bakiSkin)"/>
+            <path d="M54 172 Q80 165 104 172" stroke="#78350f" stroke-width="2" fill="none" opacity=".5"/>
+            <path d="M58 177 L100 183" stroke="#b45309" stroke-width="9" stroke-linecap="round"/>
+          </g>
+          <!-- Hông + hai chân: pelvis cuộn quanh thắt lưng (104,184) -->
+          <g class="baki-part pv-pelvis-l rc-pelvis">
+            <g transform="translate(-3 -3)" opacity=".72" class="rc-far">${leg('rc-thigh fk-thigh-l', 'rc-shin')}</g>
+            ${leg('rc-thigh fk-thigh-r', 'rc-shin')}
+            <rect x="104" y="164" width="28" height="24" rx="10" fill="url(#bakiPants)"/>
+          </g>
+        </g>`;
+    }
+
+
+    // Side/Front view TREO XÀ – Pull-Up. Pose khởi đầu: treo thẳng tay, chân thả tự do (không đung đưa).
+    function bakiPullupRig(mode, cycleMs) {
+      const limb = 'stroke="url(#bakiLimb)" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+      return `
+        <line x1="25" y1="190" x2="195" y2="190" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>
+        <ellipse id="baki-aura" cx="110" cy="189" rx="46" ry="7" fill="rgba(16,185,129,0.22)" class="baki-aura"/>
+        <!-- Khung xà đơn -->
+        <line x1="44" y1="16" x2="44" y2="190" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+        <line x1="176" y1="16" x2="176" y2="190" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+        <line x1="38" y1="16" x2="182" y2="16" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+        <g id="baki-rig" class="baki-rig baki-phased baki-motion-${mode}" style="--baki-cycle:${cycleMs}ms">
+          <g class="baki-clock"></g>
+          <g class="baki-part pu-body">
+            <!-- Chân thả thẳng -->
+            <path d="M100 124 L98 148 L98 170" ${limb} stroke-width="11"/>
+            <path d="M120 124 L122 148 L122 170" ${limb} stroke-width="11"/>
+            <path d="M98 171 L91 174" ${limb} stroke-width="7"/>
+            <path d="M122 171 L129 174" ${limb} stroke-width="7"/>
+            <!-- Thân (V-taper), quần, cổ, đầu -->
+            <path d="M86 66 L134 66 L124 110 L96 110 Z" fill="url(#bakiSkin)"/>
+            <path d="M90 74 Q110 86 130 74" stroke="#78350f" stroke-width="2" fill="none" opacity=".5"/>
+            <path d="M95 104 L125 104 L128 130 L112 126 L110 116 L108 126 L92 130 Z" fill="url(#bakiPants)"/>
+            <rect x="105" y="58" width="10" height="11" rx="4" fill="url(#bakiLimb)"/>
+            <circle cx="110" cy="48" r="12" fill="url(#bakiSkin)"/>
+            <path d="HAIR" fill="#111827"/>
+            <line x1="103.2" y1="48.0" x2="107.8" y2="49.5" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="116.8" y1="48.0" x2="112.2" y2="49.5" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Tay TRÁI: cánh tay trên (xoay quanh vai) > cẳng tay (xoay quanh khuỷu) > bàn tay bám xà -->
+            <g class="baki-part pv-sh-pl pu-upper-l">
+              <path d="M90 70 L86 43" ${limb} stroke-width="10"/>
+              <g class="baki-part pv-el-pl pu-fore-l">
+                <path d="M86 43 L82 16" ${limb} stroke-width="9"/>
+                <circle cx="82" cy="16" r="5.5" fill="#b45309"/>
+              </g>
+            </g>
+            <!-- Tay PHẢI (đối xứng) -->
+            <g class="baki-part pv-sh-pr pu-upper-r">
+              <path d="M130 70 L134 43" ${limb} stroke-width="10"/>
+              <g class="baki-part pv-el-pr pu-fore-r">
+                <path d="M134 43 L138 16" ${limb} stroke-width="9"/>
+                <circle cx="138" cy="16" r="5.5" fill="#b45309"/>
+              </g>
+            </g>
+          </g>
+        </g>`;
+    }
+
+    const BAKI_DEFAULT_CYCLE = { highknees: 2400, reversecrunch: 4000, flutter: 1600, pullup: 5200 };
+    const BAKI_VIEWBOX = { pullup: '0 -32 220 236' };   // chừa chỗ cho đầu vượt xà
+
+    function renderBakiAvatarSvg(mode, cycleMs) {
+      if (BAKI_PHASED_MODES.includes(mode)) {
+        const cycle = cycleMs || BAKI_DEFAULT_CYCLE[mode];
+        const body = mode === 'highknees' ? bakiStandingSideRig(mode, cycle)
+                   : mode === 'pullup'    ? bakiPullupRig(mode, cycle)
+                   : bakiLyingSideRig(mode, cycle);
+        return `<svg viewBox="${BAKI_VIEWBOX[mode] || '0 0 220 210'}" class="w-44 h-44 mx-auto select-none" role="img" aria-label="Model Baki Hanma review chuyển động">${BAKI_PHASED_DEFS}${body}</svg>`;
+      }
+      return renderBakiLegacySvg(mode);
+    }
+
+    function renderBakiLegacySvg(mode) {
+      const safeMode = ['squat', 'press', 'pull', 'curl', 'core', 'calf', 'dynamic'].includes(mode) ? mode : 'dynamic';
+      return `
+        <svg viewBox="0 0 220 210" class="w-44 h-44 mx-auto select-none" role="img" aria-label="Model Baki Hanma review chuyển động">
+          <defs>
+            <linearGradient id="bakiSkin" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#b45309"/>
+            </linearGradient>
+            <linearGradient id="bakiPants" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#10b981"/>
+              <stop offset="100%" stop-color="#047857"/>
+            </linearGradient>
+          </defs>
+          <!-- Sàn & hào quang chuyển động -->
+          <ellipse id="baki-aura" cx="110" cy="186" rx="58" ry="12" fill="rgba(16,185,129,0.28)" class="baki-aura"/>
+          <line x1="25" y1="188" x2="195" y2="188" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>
+
+          <!-- Khung nhân vật chuyển động theo từng bài tập -->
+          <g id="baki-rig" class="baki-rig baki-motion-${safeMode}">
+            <!-- Chân trái & phải -->
+            <path d="M96 122 L82 155 L74 185" stroke="url(#bakiSkin)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M124 122 L138 155 L146 185" stroke="url(#bakiSkin)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+            <!-- Quần tập -->
+            <path d="M88 112 L132 112 L138 144 L114 140 L110 126 L106 140 L82 144 Z" fill="url(#bakiPants)"/>
+
+            <!-- Thân trên (vai rộng + cơ ngực/lưng vạm vỡ đặc trưng) -->
+            <path d="M74 64 L146 64 L132 114 L88 114 Z" fill="url(#bakiSkin)"/>
+            <path d="M78 72 Q110 88 142 72" stroke="#78350f" stroke-width="2.2" fill="none" opacity="0.55"/>
+
+            <!-- Tay trái & phải -->
+            <path d="M74 68 L52 96 L64 118" stroke="url(#bakiSkin)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M146 68 L168 96 L156 118" stroke="url(#bakiSkin)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+            <!-- Đầu & tóc gai nhọn đặc trưng Baki -->
+            <circle cx="110" cy="44" r="16" fill="url(#bakiSkin)"/>
+            <path d="M92 40 L88 26 L100 32 L106 18 L113 31 L122 20 L124 33 L134 27 L128 41 Q110 34 92 40 Z" fill="#111827"/>
+            <!-- Ánh mắt tập trung -->
+            <line x1="101" y1="44" x2="107" y2="46" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="119" y1="44" x2="113" y2="46" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    function bakiIsPhased() {
+      return !!(bakiActiveMotion && BAKI_PHASED_MODES.includes(bakiActiveMotion.mode));
+    }
+
+    function applyBakiMotionState() {
+      const rig = document.getElementById('baki-rig');
+      const aura = document.getElementById('baki-aura');
+      const playBtn = document.getElementById('baki-play-btn');
+      if (!rig || !aura) return;
+
+      if (bakiIsPhased()) {
+        // Rig phased: duration cố định theo preset; tốc độ = playbackRate => không nhảy pha
+        rig.style.animationDuration = '';
+        aura.style.animationDuration = `${(bakiActiveMotion.cycleMs || 2400) / 2000 / bakiSpeed}s`;
+        rig.getAnimations({ subtree: true }).forEach(a => { a.playbackRate = bakiSpeed; });
+      } else {
+        const baseDuration = 1.6 / bakiSpeed;
+        rig.style.animationDuration = `${baseDuration}s`;
+        aura.style.animationDuration = `${baseDuration}s`;
+      }
+
+      if (bakiMotionPlaying) {
+        rig.classList.remove('paused');
+        aura.classList.remove('paused');
+        if (playBtn) playBtn.innerHTML = '<i class="fas fa-pause mr-1"></i>Tạm dừng';
+      } else {
+        rig.classList.add('paused');
+        aura.classList.add('paused');
+        if (playBtn) playBtn.innerHTML = '<i class="fas fa-play mr-1"></i>Phát lại';
+      }
+    }
+
+    function updateBakiPhaseUI(phases) {
+      const list = Array.isArray(phases) && phases.length ? phases : ['Chuyển động'];
+      bakiPhaseIndex = ((bakiPhaseIndex % list.length) + list.length) % list.length;
+
+      const labelEl = document.getElementById('baki-current-phase');
+      if (labelEl) {
+        labelEl.textContent = `Nhịp ${bakiPhaseIndex + 1}/${list.length}: ${list[bakiPhaseIndex]}`;
+      }
+
+      document.querySelectorAll('[data-baki-phase-btn]').forEach((btn, idx) => {
+        if (idx === bakiPhaseIndex) {
+          btn.className = 'text-left text-xs px-3 py-2 rounded-lg border border-emerald-500 bg-emerald-50 text-emerald-800 font-semibold transition';
+        } else {
+          btn.className = 'text-left text-xs px-3 py-2 rounded-lg border border-gray-200 bg-white text-gray-600 hover:border-emerald-300 transition';
+        }
+      });
+    }
+
+    function stopBakiPhaseLoop() {
+      if (bakiPhaseRaf) { cancelAnimationFrame(bakiPhaseRaf); bakiPhaseRaf = null; }
+      bakiClockAnim = null;
+      if (bakiPhaseTimer) {
+        clearInterval(bakiPhaseTimer);
+        bakiPhaseTimer = null;
+      }
+    }
+
+    // Nhịp (phase) được ĐỌC từ chính animation CSS => luôn khớp pose, kể cả khi tạm dừng / đổi tốc độ
+    function startBakiPhaseClock(list) {
+      const cycle = bakiActiveMotion.cycleMs || 2400;
+      const tick = () => {
+        if (!bakiClockAnim) {
+          const rig = document.getElementById('baki-rig');
+          bakiClockAnim = rig ? rig.getAnimations({ subtree: true }).find(x => x.animationName === 'bkClock') || null : null;
+        }
+        if (bakiClockAnim && bakiClockAnim.currentTime != null) {
+          const t = ((Number(bakiClockAnim.currentTime) % cycle) + cycle) % cycle;
+          const idx = Math.min(list.length - 1, Math.floor(t / cycle * list.length));
+          if (idx !== bakiPhaseIndex) { bakiPhaseIndex = idx; updateBakiPhaseUI(list); }
+        }
+        bakiPhaseRaf = requestAnimationFrame(tick);
+      };
+      bakiPhaseRaf = requestAnimationFrame(tick);
+    }
+
+    function startBakiPhaseLoop(phases) {
+      stopBakiPhaseLoop();
+      const list = Array.isArray(phases) && phases.length ? phases : ['Chuyển động'];
+      updateBakiPhaseUI(list);
+      if (bakiIsPhased()) { startBakiPhaseClock(list); return; }
+      bakiPhaseTimer = setInterval(() => {
+        if (bakiMotionPlaying) {
+          bakiPhaseIndex = (bakiPhaseIndex + 1) % list.length;
+          updateBakiPhaseUI(list);
+        }
+      }, Math.max(500, Math.round(1400 / bakiSpeed)));
+    }
+
+    function toggleBakiMotion() {
+      bakiMotionPlaying = !bakiMotionPlaying;
+      applyBakiMotionState();
+    }
+
+    function setBakiSpeed(speed, phases) {
+      bakiSpeed = speed;
+      document.querySelectorAll('[data-baki-speed]').forEach(btn => {
+        const val = parseFloat(btn.getAttribute('data-baki-speed'));
+        btn.className = val === speed
+          ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-600 text-white'
+          : 'px-2.5 py-1 rounded-md text-xs font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200';
+      });
+      applyBakiMotionState();
+      startBakiPhaseLoop(phases);
+    }
+
+    function selectBakiPhase(index, phases) {
+      bakiPhaseIndex = index;
+      updateBakiPhaseUI(phases);
+      if (bakiIsPhased()) {
+        // Tua tới cuối nhịp được chọn (tư thế đặc trưng của nhịp) rồi tạm dừng để quan sát
+        const rig = document.getElementById('baki-rig');
+        const cycle = bakiActiveMotion.cycleMs || 2400;
+        const n = Array.isArray(phases) && phases.length ? phases.length : 4;
+        const target = (index + 0.95) / n * cycle;
+        bakiMotionPlaying = false;
+        applyBakiMotionState();
+        if (rig) {
+          rig.getBoundingClientRect();   // flush style: đảm bảo đã "paused" trước khi tua, tránh trôi sang nhịp sau
+          rig.getAnimations({ subtree: true }).forEach(a => { a.currentTime = target; });
+        }
+      }
+    }
+
+    // ===== Workout Detail Modal =====
+    function openDetail(id) {
+      const w = FlexWorkout.getById(id);
+      if (!w) return;
+
+      const motion = getMotionSpec(w);
+      bakiActiveMotion = motion;
+      bakiMotionPlaying = true;
+      bakiSpeed = 1;
+      bakiPhaseIndex = 0;
+
+      const phasesJson = escapeHtml(JSON.stringify(motion.phases));
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="relative">
+          <img src="${escapeHtml(w.thumbnail)}" alt="${escapeHtml(w.name)}" onerror="this.src='https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&h=300&fit=crop'" class="w-full h-56 object-cover rounded-t-xl">
+          <button onclick="closeModal()" class="absolute top-3 right-3 w-8 h-8 bg-black/50 text-white rounded-full flex items-center justify-center hover:bg-black/70">
+            <i class="fas fa-times"></i>
+          </button>
+          <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-5">
+            <div class="flex gap-2 mb-2">
+              <span class="badge ${difficultyBadge(w.difficulty)}">${escapeHtml(w.difficulty)}</span>
+              <span class="badge bg-white/20 text-white">METs: ${escapeHtml(w.mets)}</span>
+            </div>
+            <h2 class="text-white text-xl font-extrabold">${escapeHtml(w.name)}</h2>
+          </div>
+        </div>
+
+        <div class="p-6 space-y-5">
+          <!-- Info Grid -->
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="bg-purple-50 rounded-xl p-3">
+              <div class="text-xs text-purple-600 font-medium">Nhóm cơ</div>
+              <div class="text-sm font-bold text-gray-900 mt-1">${escapeHtml(w.muscleGroup)}</div>
+            </div>
+            <div class="bg-amber-50 rounded-xl p-3">
+              <div class="text-xs text-amber-600 font-medium">Hệ số METs</div>
+              <div class="text-sm font-bold text-gray-900 mt-1">${escapeHtml(w.mets)}</div>
+            </div>
+            <div class="bg-blue-50 rounded-xl p-3">
+              <div class="text-xs text-blue-600 font-medium">Dụng cụ</div>
+              <div class="text-sm font-bold text-gray-900 mt-1 truncate" title="${escapeHtml(w.equipment)}">${escapeHtml(w.equipment.split(',')[0])}</div>
+            </div>
+          </div>
+
+          <!-- Baki Hanma Motion Review Box -->
+          <div class="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50/80 via-white to-amber-50/60 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="badge bg-emerald-600 text-white"><i class="fas fa-bolt mr-1"></i>Review Chuyển động</span>
+                <h4 class="text-sm font-extrabold text-gray-900 mt-1">Model: ${escapeHtml(motion.modelName)}</h4>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="baki-play-btn" onclick="toggleBakiMotion()" class="px-3 py-1 rounded-md text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700">
+                  <i class="fas fa-pause mr-1"></i>Tạm dừng
+                </button>
+                <button type="button" data-baki-speed="0.5" onclick='setBakiSpeed(0.5, ${phasesJson})' class="px-2.5 py-1 rounded-md text-xs font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200">0.5x</button>
+                <button type="button" data-baki-speed="1" onclick='setBakiSpeed(1, ${phasesJson})' class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-600 text-white">1x</button>
+                <button type="button" data-baki-speed="1.5" onclick='setBakiSpeed(1.5, ${phasesJson})' class="px-2.5 py-1 rounded-md text-xs font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200">1.5x</button>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-12 gap-4 items-center">
+              <div class="sm:col-span-5 bg-white rounded-xl border border-emerald-100 p-3 text-center">
+                ${renderBakiAvatarSvg(motion.mode, motion.cycleMs)}
+                <div id="baki-current-phase" class="text-xs font-bold text-emerald-700 mt-1"></div>
+                <div class="text-[11px] text-gray-500 mt-0.5">${escapeHtml(motion.stance)}</div>
+              </div>
+
+              <div class="sm:col-span-7 space-y-2.5">
+                <p class="text-xs text-gray-700 leading-relaxed">${escapeHtml(motion.focusNote)}</p>
+                <div class="text-xs bg-white rounded-lg p-2.5 border border-gray-100">
+                  <span class="font-bold text-gray-900">Nhịp đề xuất:</span>
+                  <span class="text-emerald-700 font-medium">${escapeHtml(motion.tempo)}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  ${motion.phases.map((p, idx) => `
+                    <button type="button" data-baki-phase-btn onclick='selectBakiPhase(${idx}, ${phasesJson})' class="text-left text-xs px-3 py-2 rounded-lg border border-gray-200 bg-white text-gray-600 hover:border-emerald-300 transition">
+                      ${idx + 1}. ${escapeHtml(p)}
+                    </button>
+                  `).join('')}
+                </div>
+                <div class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                  <i class="fas fa-triangle-exclamation mr-1"></i><strong>Lỗi dáng hay gặp:</strong> ${escapeHtml(motion.commonMistake)}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mục tiêu & Độ tuổi -->
+          <div>
+            <h4 class="text-sm font-bold text-gray-900 mb-2">Phù hợp với</h4>
+            <div class="flex flex-wrap gap-2">
+              ${w.goals.map(g => `<span class="badge bg-emerald-100 text-emerald-700">${escapeHtml(g)}</span>`).join('')}
+              ${w.ageGroups.map(a => {
+        const ag = FlexData.AGE_GROUPS.find(x => x.key === a);
+        return ag ? `<span class="badge bg-blue-100 text-blue-700">${escapeHtml(ag.label)}</span>` : '';
+      }).join('')}
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div>
+            <h4 class="text-sm font-bold text-gray-900 mb-2">Mô tả</h4>
+            <p class="text-gray-600 text-sm">${escapeHtml(w.description)}</p>
+          </div>
+
+          <!-- Instructions -->
+          <div>
+            <h4 class="text-sm font-bold text-gray-900 mb-2">Hướng dẫn kỹ thuật</h4>
+            <ol class="space-y-2">
+              ${w.instructions.map((step, i) => `
+                <li class="flex gap-3 items-start">
+                  <span class="flex-shrink-0 w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold flex items-center justify-center">${i + 1}</span>
+                  <span class="text-gray-600 text-sm">${escapeHtml(step)}</span>
+                </li>
+              `).join('')}
+            </ol>
+          </div>
+
+          <!-- Tips -->
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+            <div class="flex items-start gap-2">
+              <i class="fas fa-lightbulb text-amber-500 mt-0.5"></i>
+              <div>
+                <div class="text-sm font-bold text-amber-800">Lưu ý</div>
+                <p class="text-sm text-amber-700">${escapeHtml(w.tips)}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dụng cụ chi tiết -->
+          <div>
+            <h4 class="text-sm font-bold text-gray-900 mb-2"><i class="fas fa-toolbox mr-1 text-gray-400"></i>Dụng cụ cần thiết</h4>
+            <p class="text-gray-600 text-sm">${escapeHtml(w.equipment)}</p>
+          </div>
+
+          <!-- Action -->
+          <button onclick="closeModal(); openLogForm('${escapeHtml(w.id)}')" class="btn-primary w-full py-3 rounded-xl text-base">
+            <i class="fas fa-clipboard-check"></i> Ghi nhận buổi tập
+          </button>
+        </div>
+      `;
+
+      document.getElementById('workout-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      applyBakiMotionState();
+      startBakiPhaseLoop(motion.phases);
+    }
+
+    function closeModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      stopBakiPhaseLoop();
+      document.getElementById('workout-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // ===== Log Workout Form (FR13, FR14) =====
+    function openLogForm(workoutId) {
+      if (!currentUser) {
+        FlexUI.toast('Vui lòng đăng nhập để ghi nhận buổi tập.', 'error');
+        setTimeout(() => window.location.href = 'login.html', 1000);
+        return;
+      }
+
+      const w = FlexWorkout.getById(workoutId);
+      if (!w) return;
+
+      const userWeight = currentUserBio ? parseFloat(currentUserBio.weight) : 70;
+      const defaultCalo = FlexWorkout.calcCaloriesBurned(w.mets, userWeight, 30);
+
+      document.getElementById('log-modal-body').innerHTML = `
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-lg font-extrabold text-gray-900 flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm">
+              <i class="fas fa-clipboard-check"></i>
+            </div>
+            Ghi nhận buổi tập
+          </h2>
+          <button onclick="closeLogModal()" class="text-gray-400 hover:text-gray-600">
+            <i class="fas fa-times text-xl"></i>
+          </button>
+        </div>
+
+        <!-- Workout Info -->
+        <div class="bg-purple-50 rounded-xl p-4 mb-6 flex items-center gap-4">
+          <img src="${escapeHtml(w.thumbnail)}" class="w-16 h-16 rounded-lg object-cover" alt="">
+          <div>
+            <h3 class="font-bold text-gray-900 text-sm">${escapeHtml(w.name)}</h3>
+            <div class="flex gap-2 mt-1">
+              <span class="badge bg-purple-100 text-purple-700">${escapeHtml(w.muscleGroup)}</span>
+              <span class="badge bg-amber-100 text-amber-700">METs: ${escapeHtml(w.mets)}</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="log-form" onsubmit="handleLogWorkout(event, '${escapeHtml(w.id)}')" novalidate>
+          <div class="grid grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1">Số Set (hiệp)</label>
+              <input type="number" id="log-sets" class="form-input" placeholder="3" min="1" value="3">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1">Số Rep (lần lặp)</label>
+              <input type="number" id="log-reps" class="form-input" placeholder="10" min="1" value="10">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1">Mức tạ (kg)</label>
+              <input type="number" id="log-weight-kg" class="form-input" placeholder="0" min="0" step="0.5" value="0">
+              <p class="text-xs text-gray-400 mt-0.5">Nhập 0 nếu không dùng tạ</p>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1">Thời lượng (phút)</label>
+              <input type="number" id="log-duration" class="form-input" placeholder="30" min="1" value="30">
+            </div>
+          </div>
+
+          <!-- Calo Preview -->
+          <div class="bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl p-4 mb-4 border border-amber-200">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs text-amber-600 font-semibold">Ước tính Calo tiêu hao</div>
+                <div class="text-xs text-gray-500 mt-0.5">METs × Cân nặng (${escapeHtml(userWeight)} kg) × Thời gian (giờ)</div>
+              </div>
+              <div id="log-calo-preview" class="text-2xl font-extrabold text-amber-600">
+                ${defaultCalo} kcal
+              </div>
+            </div>
+            <div id="log-calo-formula" class="mt-2 text-xs text-gray-400">
+              Công thức: ${escapeHtml(w.mets)} × ${escapeHtml(userWeight)} × (30 ÷ 60) = ${defaultCalo} kcal
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div class="mb-5">
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Ghi chú (tùy chọn)</label>
+            <textarea id="log-notes" class="form-input h-20 resize-none" placeholder="Cảm nhận sau buổi tập..."></textarea>
+          </div>
+
+          <!-- Error -->
+          <div id="log-errors" class="hidden mb-4 bg-red-50 border border-red-200 rounded-lg p-3">
+            <ul id="log-error-list" class="text-red-600 text-sm space-y-1"></ul>
+          </div>
+
+          <button type="submit" class="btn-primary w-full py-3 rounded-xl text-base">
+            <i class="fas fa-save"></i> Lưu buổi tập
+          </button>
+        </form>
+      `;
+
+      const durInput = document.getElementById('log-duration');
+      if (durInput) {
+        durInput.addEventListener('input', () => {
+          const mins = parseFloat(durInput.value) || 0;
+          const calo = FlexWorkout.calcCaloriesBurned(w.mets, userWeight, mins);
+          const preview = document.getElementById('log-calo-preview');
+          const formula = document.getElementById('log-calo-formula');
+          if (preview) preview.textContent = calo + ' kcal';
+          if (formula) formula.textContent = `Công thức: ${w.mets} × ${userWeight} × (${mins} ÷ 60) = ${calo} kcal`;
+        });
+      }
+
+      document.getElementById('log-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLogModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById('log-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // ===== Handle Log Submit (FR13, FR14) =====
+    function handleLogWorkout(e, workoutId) {
+      e.preventDefault();
+      const w = FlexWorkout.getById(workoutId);
+      const userWeight = currentUserBio ? parseFloat(currentUserBio.weight) : 70;
+
+      const data = {
+        workoutId,
+        workoutName: w.name,
+        sets: document.getElementById('log-sets').value,
+        reps: document.getElementById('log-reps').value,
+        weightKg: document.getElementById('log-weight-kg').value,
+        durationMin: document.getElementById('log-duration').value,
+        mets: w.mets,
+        notes: document.getElementById('log-notes').value
+      };
+
+      const errors = FlexWorkout.validateLog(data);
+      if (errors.length) {
+        const c = document.getElementById('log-errors');
+        document.getElementById('log-error-list').innerHTML = errors.map(err => `<li><i class="fas fa-exclamation-circle mr-1"></i>${escapeHtml(err)}</li>`).join('');
+        c.classList.remove('hidden');
+        return;
+      }
+
+      data.caloriesBurned = FlexWorkout.calcCaloriesBurned(w.mets, userWeight, parseFloat(data.durationMin));
+      const entry = FlexWorkout.logWorkout(currentUser.id, data);
+
+      closeLogModal();
+      FlexUI.toast(`Đã ghi nhận: ${w.name} – ${entry.caloriesBurned} kcal tiêu hao!`, 'success');
+      updateTodayCalo();
+    }
+
+    // ===== Update Today's Calories =====
+    function updateTodayCalo() {
+      if (!currentUser) return;
+      const total = FlexWorkout.todayCaloriesBurned(currentUser.id);
+      document.getElementById('today-calo').textContent = FlexUI.formatNumber(total) + ' kcal';
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập – FlexGrown</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="font-sans antialiased bg-gray-50 min-h-screen flex items-center justify-center p-4">
+
+  <div class="w-full max-w-md">
+    <!-- Logo -->
+    <div class="text-center mb-8">
+      <a href="../index.html" class="inline-flex items-center gap-2 text-3xl font-extrabold text-gray-900">
+        <i class="fas fa-heartbeat text-emerald-500"></i>
+        Flex<span class="text-emerald-500">Grown</span>
+      </a>
+      <p class="text-gray-500 mt-2">Đăng nhập vào tài khoản của bạn</p>
+    </div>
+
+    <!-- Login Card -->
+    <div class="bg-white rounded-2xl shadow-xl border border-gray-100 p-8 animate-fade-in-up">
+      <form id="login-form" onsubmit="handleLogin(event)" novalidate>
+        <!-- Email -->
+        <div class="mb-5">
+          <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+            <i class="fas fa-envelope text-emerald-500 mr-1"></i> Email
+          </label>
+          <input type="email" id="login-email" class="form-input" placeholder="email@example.com" autocomplete="email" required>
+          <p id="err-email" class="text-red-500 text-xs mt-1 hidden"></p>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-5">
+          <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+            <i class="fas fa-lock text-emerald-500 mr-1"></i> Mật khẩu
+          </label>
+          <div class="relative">
+            <input type="password" id="login-password" class="form-input pr-10" placeholder="••••••••" autocomplete="current-password" required>
+            <button type="button" onclick="togglePassword('login-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+          <p id="err-password" class="text-red-500 text-xs mt-1 hidden"></p>
+        </div>
+
+        <!-- Remember & Forgot -->
+        <div class="flex items-center justify-between mb-6">
+          <label class="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
+            <input type="checkbox" class="rounded border-gray-300 text-emerald-500 focus:ring-emerald-500">
+            Ghi nhớ đăng nhập
+          </label>
+          <a href="#" class="text-sm text-emerald-600 hover:text-emerald-700 font-medium">Quên mật khẩu?</a>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn-primary w-full py-3 rounded-xl text-base">
+          <i class="fas fa-sign-in-alt"></i> Đăng nhập
+        </button>
+
+        <!-- Error Area -->
+        <div id="login-errors" class="hidden mt-4 bg-red-50 border border-red-200 rounded-lg p-3">
+          <ul id="login-error-list" class="text-red-600 text-sm space-y-1"></ul>
+        </div>
+      </form>
+
+      <!-- Divider -->
+      <div class="flex items-center my-6">
+        <hr class="flex-1 border-gray-200">
+        <span class="px-3 text-sm text-gray-400">hoặc</span>
+        <hr class="flex-1 border-gray-200">
+      </div>
+
+      <!-- Demo Account Info -->
+      <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 mb-4">
+        <p class="text-sm font-semibold text-emerald-700 mb-2"><i class="fas fa-info-circle mr-1"></i> Tài khoản demo:</p>
+        <div class="text-sm text-emerald-600 space-y-1">
+          <p><span class="font-medium">Email:</span> hoang@demo.com</p>
+          <p><span class="font-medium">Mật khẩu:</span> Demo@123</p>
+        </div>
+        <button type="button" onclick="fillDemo()" class="mt-3 text-sm font-semibold text-emerald-700 hover:text-emerald-800 underline">
+          Điền nhanh tài khoản demo →
+        </button>
+      </div>
+
+      <!-- Register Link -->
+      <p class="text-center text-sm text-gray-500">
+        Chưa có tài khoản?
+        <a href="register.html" class="text-emerald-600 font-semibold hover:text-emerald-700">Đăng ký miễn phí</a>
+      </p>
+    </div>
+
+    <!-- Back -->
+    <div class="text-center mt-6">
+      <a href="../index.html" class="text-sm text-gray-400 hover:text-gray-600">
+        <i class="fas fa-arrow-left mr-1"></i> Quay về trang chủ
+      </a>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/biometrics.js"></script>
+  <script src="../js/ui.js"></script>
+  <script>
+    // Điền tài khoản demo
+    function fillDemo() {
+      document.getElementById('login-email').value = 'hoang@demo.com';
+      document.getElementById('login-password').value = 'Demo@123';
+    }
+
+    // Toggle hiện mật khẩu
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+      }
+    }
+
+    // Xử lý đăng nhập
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+
+      const result = FlexAuth.login({ email, password });
+
+      if (!result.ok) {
+        showErrors(result.errors);
+        return;
+      }
+
+      FlexUI.toast('Đăng nhập thành công! Chào mừng ' + result.user.name, 'success');
+
+      // Chuyển trang
+      setTimeout(() => {
+        if (result.isNewUser) {
+          window.location.href = 'profile.html';
+        } else {
+          window.location.href = 'profile.html';
+        }
+      }, 800);
+    }
+
+    function showErrors(errors) {
+      const container = document.getElementById('login-errors');
+      const list = document.getElementById('login-error-list');
+      list.innerHTML = errors.map(e => `<li><i class="fas fa-exclamation-circle mr-1"></i>${e}</li>`).join('');
+      container.classList.remove('hidden');
+      setTimeout(() => container.classList.add('hidden'), 5000);
+    }
+  </script>
+</body>
+</html>
