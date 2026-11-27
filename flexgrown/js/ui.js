@@ -36,7 +36,7 @@ const FlexUI = (() => {
   function initNavbar() {
     const nav = document.getElementById('navbar');
     if (!nav) return;
-    window.addEventListener('scroll', () => {
+    const syncNavbarState = () => {
       if (window.scrollY > 60) {
         nav.classList.remove('navbar-transparent');
         nav.classList.add('navbar-solid');
@@ -56,7 +56,9 @@ const FlexUI = (() => {
         const logo = nav.querySelector('.nav-logo');
         if (logo) { logo.classList.remove('text-emerald-600'); logo.classList.add('text-white'); }
       }
-    });
+    };
+    syncNavbarState();
+    window.addEventListener('scroll', syncNavbarState, { passive: true });
   }
 
   /* ---------- Mobile Menu Toggle ---------- */

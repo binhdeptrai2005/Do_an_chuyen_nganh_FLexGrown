@@ -35,6 +35,10 @@ html {
   scroll-behavior: smooth;
 }
 
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
 body {
   font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
   color: var(--fg-body);
@@ -403,6 +407,32 @@ body {
   background: rgba(255, 255, 255, .95);
   box-shadow: 0 2px 12px rgba(0, 0, 0, .08);
   backdrop-filter: blur(8px);
+}
+
+.navbar-solid .nav-logo span {
+  color: var(--fg-primary-dark);
+}
+
+.navbar-solid .nav-auth-name {
+  color: #374151;
+}
+
+.navbar-solid .nav-auth-name:hover {
+  color: var(--fg-primary-dark);
+}
+
+.navbar-solid #mobile-menu-btn {
+  color: #374151;
+}
+
+.navbar-solid .nav-outline-btn {
+  color: var(--fg-primary-dark);
+  border-color: var(--fg-primary);
+}
+
+.navbar-solid .nav-outline-btn:hover {
+  background: var(--fg-primary);
+  color: #fff;
 }
 
 /* ---------- Form Inputs ---------- */

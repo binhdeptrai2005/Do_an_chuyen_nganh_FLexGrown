@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xem trước chuyển động bài tập – FlexGrown</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .card svg { width: 100%; height: 210px; }
+    .chip { font-size: 11px; padding: 4px 8px; border-radius: 8px; border: 1px solid #e5e7eb; background: #fff; color: #4b5563; text-align: left; }
+    .chip.on { border-color: #10b981; background: #ecfdf5; color: #065f46; font-weight: 600; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <header class="sticky top-0 z-10 bg-white/90 backdrop-blur border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3">
+      <h1 class="font-extrabold text-lg">Flex<span class="text-emerald-500">Grown</span> · Xem trước chuyển động</h1>
+      <span id="count" class="text-sm text-gray-500"></span>
+      <div class="ml-auto flex items-center gap-2">
+        <button id="btn-play" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-sm font-semibold">Tạm dừng tất cả</button>
+        <div id="speeds" class="flex gap-1"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <div id="grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/baki-rigs.js"></script>
+  <script>
+    let playing = true, speed = 1;
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    const cards = FlexData.WORKOUTS
+      .map(w => ({ w, m: FlexData.resolveMotion(w) }))
+      .filter(x => x.m && BakiRigs.has(x.m.mode));
+
+    document.getElementById('count').textContent = cards.length + ' bài có mô hình riêng';
+    const grid = document.getElementById('grid');
+
+    cards.forEach(({ w, m }, idx) => {
+      const el = document.createElement('article');
+      el.className = 'card bg-white rounded-2xl border border-gray-200 shadow-sm p-4';
+      el.dataset.idx = idx;
+      el.innerHTML = `
+        <h2 class="font-bold text-sm mb-1">${esc(w.name)}</h2>
+        <p class="text-xs text-gray-500 mb-2 min-h-[2rem]">${esc(m.stance)}</p>
+        <div class="rounded-xl bg-gradient-to-b from-emerald-50 to-white">${BakiRigs.render(m.mode, m.cycleMs)}</div>
+        <p class="phase-label text-xs font-semibold text-emerald-700 mt-2 min-h-[2rem]"></p>
+        <div class="grid grid-cols-2 gap-1 mt-1">
+          ${m.phases.map((p, i) => `<button class="chip" data-i="${i}">${i + 1}. ${esc(p)}</button>`).join('')}
+        </div>`;
+      grid.appendChild(el);
+
+      const rig = el.querySelector('.baki-rig');
+      const label = el.querySelector('.phase-label');
+      const chips = [...el.querySelectorAll('.chip')];
+      const n = m.phases.length;
+      const setPhase = i => {
+        chips.forEach((c, k) => c.classList.toggle('on', k === i));
+        label.textContent = `Nhịp ${i + 1}/${n}: ${m.phases[i]}`;
+      };
+      // nhịp hiện tại đọc từ đồng hồ animation (luôn khớp với pose)
+      const clock = () => rig.getAnimations({ subtree: true }).find(a => a.animationName === 'bkClock');
+      let last = -1;
+      (function tick() {
+        const c = clock();
+        if (c && c.currentTime != null) {
+          const t = ((Number(c.currentTime) % m.cycleMs) + m.cycleMs) % m.cycleMs;
+          const i = Math.min(n - 1, Math.floor(t / m.cycleMs * n));
+          if (i !== last) { last = i; setPhase(i); }
+        }
+        requestAnimationFrame(tick);
+      })();
+      chips.forEach(c => c.addEventListener('click', () => {
+        const i = +c.dataset.i;
+        rig.classList.add('paused');
+        rig.getBoundingClientRect();
+        rig.getAnimations({ subtree: true }).forEach(a => { a.currentTime = (i + 0.95) / n * m.cycleMs; });
+        last = i; setPhase(i);
+      }));
+    });
+
+    function applyAll() {
+      document.querySelectorAll('.baki-rig').forEach(rig => {
+        rig.classList.toggle('paused', !playing);
+        rig.getAnimations({ subtree: true }).forEach(a => { a.playbackRate = speed; });
+      });
+      document.getElementById('btn-play').textContent = playing ? 'Tạm dừng tất cả' : 'Phát lại tất cả';
+    }
+    document.getElementById('btn-play').addEventListener('click', () => { playing = !playing; applyAll(); });
+    const sp = document.getElementById('speeds');
+    [0.5, 1, 1.5].forEach(v => {
+      const b = document.createElement('button');
+      b.textContent = v + 'x';
+      b.className = 'px-2.5 py-1 rounded-md text-xs font-bold ' + (v === speed ? 'bg-emerald-600 text-white' : 'bg-gray-100 text-gray-600');
+      b.addEventListener('click', () => {
+        speed = v;
+        [...sp.children].forEach(x => x.className = 'px-2.5 py-1 rounded-md text-xs font-bold ' + (parseFloat(x.textContent) === v ? 'bg-emerald-600 text-white' : 'bg-gray-100 text-gray-600'));
+        applyAll();
+      });
+      sp.appendChild(b);
+    });
+  </script>
+</body>
+</html>

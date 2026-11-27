@@ -770,9 +770,30 @@ const FlexWorkout = (() => {
   }
 
   /* ---------- Lọc bài tập ---------- */
-  function filter({ keyword = '', category = 'all', equipmentType = 'all', onlyAnimated = false } = {}) {
+  function filter({
+    keyword = '',
+    muscleGroup = 'all',
+    goal = 'all',
+    ageGroup = 'all',
+    difficulty = 'all',
+    category = 'all',
+    equipmentType = 'all',
+    onlyAnimated = false
+  } = {}) {
     let list = getAll();
 
+    if (muscleGroup && muscleGroup !== 'all') {
+      list = list.filter(w => w.muscleGroup === muscleGroup);
+    }
+    if (goal && goal !== 'all') {
+      list = list.filter(w => Array.isArray(w.goals) && w.goals.includes(goal));
+    }
+    if (ageGroup && ageGroup !== 'all') {
+      list = list.filter(w => Array.isArray(w.ageGroups) && w.ageGroups.includes(ageGroup));
+    }
+    if (difficulty && difficulty !== 'all') {
+      list = list.filter(w => w.difficulty === difficulty);
+    }
     if (category && category !== 'all') {
       list = list.filter(w => w.category === category);
     }
@@ -785,8 +806,10 @@ const FlexWorkout = (() => {
     if (keyword && keyword.trim()) {
       const kw = keyword.toLowerCase().trim();
       list = list.filter(w =>
+        (w.name || '').toLowerCase().includes(kw) ||
         (w.nameEn || '').toLowerCase().includes(kw) ||
         (w.nameVi || '').toLowerCase().includes(kw) ||
+        (w.muscleGroup || '').toLowerCase().includes(kw) ||
         (w.targetMusclesOrBenefits || '').toLowerCase().includes(kw) ||
         (w.description || '').toLowerCase().includes(kw)
       );
